@@ -8,13 +8,53 @@ package modelo;
  *
  * @author cmu08_12mttuz
  */
-public class Vehiculo {
+public abstract class Vehiculo {
     
     //ATRIBUTOS
-    protected String modelo;
-    protected String categoria;
-    protected double tarifaDiaria;
-    protected boolean disponible;
+    private String modelo;    
+    private double tarifaDiaria;
+    private boolean disponible;
     
     //CONSTRUTOR
-}
+    public Vehiculo(String modelo, double tarifaDiaria, boolean disponible){
+    this.modelo = modelo;    
+    setTarifaDiaria(tarifaDiaria);
+    this.disponible = disponible;
+    }//Fin de construtor
+    
+    //GETTER Y SETTER
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public void setModelo(String modelo) {
+        this.modelo = modelo;
+    }
+    
+    public double getTarifaDiaria() {
+        return tarifaDiaria;
+    }
+
+    public void setTarifaDiaria(double tarifaDiaria) {
+        if (tarifaDiaria > 0) {
+            this.tarifaDiaria = tarifaDiaria;
+        } else {
+            throw new IllegalArgumentException("La tarifa diaria debe ser mayor que cero.");
+        }//Fin if/else
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+    
+    //METODOS
+    
+    public abstract String getCategoria();            
+    
+    
+}//FIN DE CLASS
