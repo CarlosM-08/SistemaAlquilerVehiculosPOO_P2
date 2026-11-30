@@ -3,6 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
+import servicio.GestorAlquileres;
+import modelo.Alquiler;
+import modelo.Vehiculo;
+import modelo.VehiculoEconomico;
+import modelo.VehiculoSUV;
+import modelo.VehiculoPickup;
 
 /**
  *
@@ -11,13 +17,21 @@ package vista;
 public class FrmPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPrincipal.class.getName());
+    private GestorAlquileres gestor;
 
     /**
      * Creates new form FrmPrincipal
      */
     public FrmPrincipal() {
-        initComponents();
+        this(new GestorAlquileres());
     }
+
+    public FrmPrincipal(GestorAlquileres gestor) {
+        initComponents();
+        this.gestor = gestor;
+        cargarCatalogoInicial();
+        actualizarIndicadores();
+    }//Fin del construtor
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -111,6 +125,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnClientes.setIconTextGap(12);
         btnClientes.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnClientes.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnClientes.addActionListener(this::btnClientesActionPerformed);
 
         btnVehiculos.setBackground(new java.awt.Color(32, 59, 102));
         btnVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -387,6 +402,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
         );
 
         pnlAccesoClientes.setBackground(new java.awt.Color(255, 255, 255));
+        pnlAccesoClientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlAccesoClientesMouseClicked(evt);
+            }
+        });
 
         lblAccesoClientes.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblAccesoClientes.setForeground(new java.awt.Color(16, 43, 80));
@@ -684,6 +704,17 @@ public class FrmPrincipal extends javax.swing.JFrame {
         confirmarSalida();        
     }//GEN-LAST:event_pnlAccesoSalirMouseClicked
 
+    private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
+        // TODO add your handling code here:
+        abrirClientes();
+    }//GEN-LAST:event_btnClientesActionPerformed
+
+    private void pnlAccesoClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlAccesoClientesMouseClicked
+        // TODO add your handling code here:
+        abrirClientes();
+    }//GEN-LAST:event_pnlAccesoClientesMouseClicked
+
+    //METODOS AGREGADOS
     private void confirmarSalida() {
         int opcion = javax.swing.JOptionPane.showConfirmDialog(
                 this,
@@ -695,6 +726,53 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         if (opcion == javax.swing.JOptionPane.YES_OPTION) {
             System.exit(0);
+        }
+    }
+    
+    private void abrirClientes() {
+
+        FrmClientes formularioClientes = new FrmClientes(gestor);
+
+        formularioClientes.setLocationRelativeTo(null);
+        formularioClientes.setVisible(true);
+
+        this.dispose();
+    }
+    
+    private void actualizarIndicadores() {
+
+        int totalClientes = gestor.obtenerClientes().size();
+        int totalVehiculos = gestor.obtenerVehiculos().size();
+        int alquileresActivos = 0;
+
+        for (Alquiler alquiler : gestor.obtenerAlquileres()) {
+
+            if (alquiler.isActivo()) {
+                alquileresActivos++;
+            }
+        }
+
+        lblTotalClientes.setText(String.valueOf(totalClientes));
+        lblTotalVehiculos.setText(String.valueOf(totalVehiculos));
+        lblTotalAlquileres.setText(String.valueOf(alquileresActivos));
+    }
+    
+    private void cargarCatalogoInicial() {
+
+        if (gestor.obtenerVehiculos().isEmpty()) {
+
+            Vehiculo vehiculo1 = new VehiculoEconomico(
+                    "Toyota Corolla", 30.00, true);
+
+            Vehiculo vehiculo2 = new VehiculoSUV(
+                    "Toyota RAV4", 50.00, true);
+
+            Vehiculo vehiculo3 = new VehiculoPickup(
+                    "Toyota Hilux", 55.00, true);
+
+            gestor.registrarVehiculo(vehiculo1);
+            gestor.registrarVehiculo(vehiculo2);
+            gestor.registrarVehiculo(vehiculo3);
         }
     }
 

@@ -27,7 +27,7 @@ public class GestorAlquileres {
         this.alquileres = new ArrayList<>();
     }
 
-// METODO PARA REGISTRAR CLIENTES
+    // METODO PARA REGISTRAR CLIENTES
     public void registrarCliente(Cliente cliente) {
 
         // VALIDAR QUE EL CLIENTE EXISTA
@@ -48,8 +48,8 @@ public class GestorAlquileres {
         // AGREGAR CLIENTE A LA LISTA
         clientes.add(cliente);
     }
-    
-// METODO PARA BUSCAR CLIENTES POR IDENTIDAD
+
+    // METODO PARA BUSCAR CLIENTES POR IDENTIDAD
     public Cliente buscarCliente(String identidad) {
 
         for (int i = 0; i < clientes.size(); i++) {
@@ -63,8 +63,13 @@ public class GestorAlquileres {
 
         return null;
     }
-    
-// METODO PARA REGISTRAR VEHICULOS
+
+    // METODO PARA OBTENER LOS CLIENTES REGISTRADOS
+    public ArrayList<Cliente> obtenerClientes() {
+        return new ArrayList<>(clientes);
+    }
+
+    // METODO PARA REGISTRAR VEHICULOS
     public void registrarVehiculo(Vehiculo vehiculo) {
 
         // VALIDAR QUE EL VEHICULO EXISTA
@@ -76,12 +81,12 @@ public class GestorAlquileres {
         vehiculos.add(vehiculo);
     }
 
-// METODO PARA OBTENER LOS VEHICULOS REGISTRADOS
+    // METODO PARA OBTENER LOS VEHICULOS REGISTRADOS
     public ArrayList<Vehiculo> obtenerVehiculos() {
         return new ArrayList<>(vehiculos);
     }
 
-// METODO PARA REGISTRAR ALQUILERES
+    // METODO PARA REGISTRAR ALQUILERES
     public Alquiler registrarAlquiler(Cliente cliente, Vehiculo vehiculo, int dias) {
 
         // CREAR UN NUEVO ALQUILER
@@ -94,12 +99,12 @@ public class GestorAlquileres {
         return nuevoAlquiler;
     }
 
-// METODO PARA OBTENER LOS ALQUILERES REGISTRADOS
+    // METODO PARA OBTENER LOS ALQUILERES REGISTRADOS
     public ArrayList<Alquiler> obtenerAlquileres() {
         return new ArrayList<>(alquileres);
     }
-    
-// METODO PARA FINALIZAR UN ALQUILER REGISTRADO
+
+    // METODO PARA FINALIZAR UN ALQUILER REGISTRADO
     public void finalizarAlquiler(Alquiler alquiler) {
 
         // VALIDAR QUE EL ALQUILER EXISTA
