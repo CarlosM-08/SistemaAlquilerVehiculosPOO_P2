@@ -29,7 +29,7 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="1" attributes="0">
-              <Component id="pnlMenuLateralClientes" min="-2" max="-2" attributes="0"/>
+              <Component id="sepOpcionesClientes" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="0" pref="0" max="-2" attributes="0"/>
               <Component id="pnlPrincipalClientes" min="-2" max="-2" attributes="0"/>
           </Group>
@@ -38,12 +38,12 @@
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
           <Component id="pnlPrincipalClientes" pref="721" max="32767" attributes="0"/>
-          <Component id="pnlMenuLateralClientes" alignment="0" pref="721" max="32767" attributes="0"/>
+          <Component id="sepOpcionesClientes" alignment="0" pref="721" max="32767" attributes="0"/>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Container class="javax.swing.JPanel" name="pnlMenuLateralClientes">
+    <Container class="javax.swing.JPanel" name="sepOpcionesClientes">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="50" green="2b" red="10" type="rgb"/>
@@ -1045,7 +1045,7 @@
                               <Component id="lblTextoClientesInactivos" min="-2" max="-2" attributes="0"/>
                               <Component id="lblCantidadClientesInactivos" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="14" max="32767" attributes="0"/>
+                          <EmptySpace pref="12" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>

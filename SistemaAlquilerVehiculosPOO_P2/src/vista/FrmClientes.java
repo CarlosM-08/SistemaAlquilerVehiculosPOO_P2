@@ -228,7 +228,7 @@ public class FrmClientes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        pnlMenuLateralClientes = new javax.swing.JPanel();
+        sepOpcionesClientes = new javax.swing.JPanel();
         lblLogoClientes = new javax.swing.JLabel();
         lblNombreSistemaClientes = new javax.swing.JLabel();
         sepLogoMenuClientes = new javax.swing.JSeparator();
@@ -284,8 +284,8 @@ public class FrmClientes extends javax.swing.JFrame {
         setMinimumSize(new java.awt.Dimension(1200, 700));
         setResizable(false);
 
-        pnlMenuLateralClientes.setBackground(new java.awt.Color(16, 43, 80));
-        pnlMenuLateralClientes.setPreferredSize(new java.awt.Dimension(230, 700));
+        sepOpcionesClientes.setBackground(new java.awt.Color(16, 43, 80));
+        sepOpcionesClientes.setPreferredSize(new java.awt.Dimension(230, 700));
 
         lblLogoClientes.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogoClientes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/96px/logo_automovil.png"))); // NOI18N
@@ -362,36 +362,36 @@ public class FrmClientes extends javax.swing.JFrame {
 
         jSeparator1.setForeground(new java.awt.Color(111, 163, 220));
 
-        javax.swing.GroupLayout pnlMenuLateralClientesLayout = new javax.swing.GroupLayout(pnlMenuLateralClientes);
-        pnlMenuLateralClientes.setLayout(pnlMenuLateralClientesLayout);
-        pnlMenuLateralClientesLayout.setHorizontalGroup(
-            pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlMenuLateralClientesLayout.createSequentialGroup()
+        javax.swing.GroupLayout sepOpcionesClientesLayout = new javax.swing.GroupLayout(sepOpcionesClientes);
+        sepOpcionesClientes.setLayout(sepOpcionesClientesLayout);
+        sepOpcionesClientesLayout.setHorizontalGroup(
+            sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sepOpcionesClientesLayout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addGroup(pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMenuLateralClientesLayout.createSequentialGroup()
+                .addGroup(sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sepOpcionesClientesLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lblLogoClientes)
                             .addComponent(lblNombreSistemaClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(66, 66, 66))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMenuLateralClientesLayout.createSequentialGroup()
-                        .addGroup(pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sepOpcionesClientesLayout.createSequentialGroup()
+                        .addGroup(sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnInicioClientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(sepLogoMenuClientes, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnClientesClientes, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(19, 19, 19))
-                    .addGroup(pnlMenuLateralClientesLayout.createSequentialGroup()
-                        .addGroup(pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(sepOpcionesClientesLayout.createSequentialGroup()
+                        .addGroup(sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnSalirClientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnAlquileresClientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnVehiculosClientes, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jSeparator1))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
-        pnlMenuLateralClientesLayout.setVerticalGroup(
-            pnlMenuLateralClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlMenuLateralClientesLayout.createSequentialGroup()
+        sepOpcionesClientesLayout.setVerticalGroup(
+            sepOpcionesClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(sepOpcionesClientesLayout.createSequentialGroup()
                 .addGap(33, 33, 33)
                 .addComponent(lblLogoClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -769,7 +769,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addGroup(pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoClientesInactivos)
                     .addComponent(lblCantidadClientesInactivos))
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
         pnlClientesInactivosLayout.setVerticalGroup(
             pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -868,14 +868,14 @@ public class FrmClientes extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(pnlMenuLateralClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(sepOpcionesClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(pnlPrincipalClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlPrincipalClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
-            .addComponent(pnlMenuLateralClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
+            .addComponent(sepOpcionesClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
         );
 
         pack();
@@ -967,7 +967,6 @@ public class FrmClientes extends javax.swing.JFrame {
     private javax.swing.JPanel pnlClientesInactivos;
     private javax.swing.JPanel pnlClientesRegistrados;
     private javax.swing.JPanel pnlEncabezadoClientes;
-    private javax.swing.JPanel pnlMenuLateralClientes;
     private javax.swing.JPanel pnlPrincipalClientes;
     private javax.swing.JPanel pnlRegistroClientes;
     private javax.swing.JPanel pnlTotalClientes;
@@ -976,6 +975,7 @@ public class FrmClientes extends javax.swing.JFrame {
     private javax.swing.JSeparator sepDatosCliente;
     private javax.swing.JSeparator sepEncabezadoClientes;
     private javax.swing.JSeparator sepLogoMenuClientes;
+    private javax.swing.JPanel sepOpcionesClientes;
     private javax.swing.JTable tblClientesRegistrados;
     private javax.swing.JTextField txtBuscarCliente;
     private javax.swing.JTextField txtEdadCliente;
