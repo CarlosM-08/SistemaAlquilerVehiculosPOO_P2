@@ -699,8 +699,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         lblTituloCatalogo.setText("Vehículos disponibles");
 
         txtBuscarVehiculo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        txtBuscarVehiculo.setForeground(new java.awt.Color(128, 128, 128));
-        txtBuscarVehiculo.setText("Buscar vehículo...");
+        txtBuscarVehiculo.setForeground(new java.awt.Color(16, 43, 80));
         txtBuscarVehiculo.setPreferredSize(new java.awt.Dimension(420, 35));
         txtBuscarVehiculo.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
