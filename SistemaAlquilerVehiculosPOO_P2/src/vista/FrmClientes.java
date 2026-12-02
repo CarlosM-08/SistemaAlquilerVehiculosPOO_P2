@@ -217,6 +217,16 @@ public class FrmClientes extends javax.swing.JFrame {
             System.exit(0);
         }
     }
+    
+    private void abrirVehiculos() {
+
+        FrmVehiculos formularioVehiculos = new FrmVehiculos(gestor);
+
+        formularioVehiculos.setLocationRelativeTo(null);
+        formularioVehiculos.setVisible(true);
+
+        this.dispose();
+    }
 
 
     /**
@@ -335,6 +345,7 @@ public class FrmClientes extends javax.swing.JFrame {
         btnVehiculosClientes.setIconTextGap(12);
         btnVehiculosClientes.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnVehiculosClientes.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnVehiculosClientes.addActionListener(this::btnVehiculosClientesActionPerformed);
 
         btnAlquileresClientes.setBackground(new java.awt.Color(32, 59, 102));
         btnAlquileresClientes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -905,6 +916,11 @@ public class FrmClientes extends javax.swing.JFrame {
         // TODO add your handling code here:
         confirmarSalida();
     }//GEN-LAST:event_btnSalirClientesActionPerformed
+
+    private void btnVehiculosClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVehiculosClientesActionPerformed
+        // TODO add your handling code here:
+        abrirVehiculos();
+    }//GEN-LAST:event_btnVehiculosClientesActionPerformed
 
     /**
      * @param args the command line arguments

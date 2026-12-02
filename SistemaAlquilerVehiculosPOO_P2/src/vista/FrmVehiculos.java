@@ -397,6 +397,53 @@ public class FrmVehiculos extends javax.swing.JFrame {
             }
         }
     }
+    
+    private void actualizarCatalogo() {
+
+        txtBuscarVehiculo.setText("");
+
+        ordenador.setRowFilter(null);
+
+        cargarVehiculos();
+
+        actualizarIndicadores();
+
+        tblVehiculosRegistrados.clearSelection();
+    }
+    
+    private void regresarInicio() {
+
+        FrmPrincipal formularioPrincipal = new FrmPrincipal(gestor);
+
+        formularioPrincipal.setLocationRelativeTo(null);
+        formularioPrincipal.setVisible(true);
+
+        this.dispose();
+    }
+    
+    private void abrirClientes() {
+
+        FrmClientes formularioClientes = new FrmClientes(gestor);
+
+        formularioClientes.setLocationRelativeTo(null);
+        formularioClientes.setVisible(true);
+
+        this.dispose();
+    }
+    
+    private void confirmarSalida() {
+
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea salir del sistema?",
+                "Confirmar salida",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (opcion == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
 
     
 
@@ -499,6 +546,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         btnClientesVehiculos.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnClientesVehiculos.setOpaque(true);
         btnClientesVehiculos.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnClientesVehiculos.addActionListener(this::btnClientesVehiculosActionPerformed);
 
         btnVehiculosVehiculos.setBackground(new java.awt.Color(32, 59, 102));
         btnVehiculosVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -725,6 +773,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         btnActualizarVehiculo.setFocusPainted(false);
         btnActualizarVehiculo.setIconTextGap(8);
         btnActualizarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
+        btnActualizarVehiculo.addActionListener(this::btnActualizarVehiculoActionPerformed);
 
         pnlResumenDisponibilidad.setBackground(new java.awt.Color(221, 238, 255));
 
@@ -1039,12 +1088,12 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
     private void btnInicioVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioVehiculosActionPerformed
         // TODO add your handling code here:
-
+        regresarInicio();
     }//GEN-LAST:event_btnInicioVehiculosActionPerformed
 
     private void btnSalirVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirVehiculosActionPerformed
         // TODO add your handling code here:
-
+        confirmarSalida();
     }//GEN-LAST:event_btnSalirVehiculosActionPerformed
 
     private void btnNuevoVehiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoVehiculoActionPerformed
@@ -1061,6 +1110,16 @@ public class FrmVehiculos extends javax.swing.JFrame {
         // TODO add your handling code here:
         editarVehiculo();
     }//GEN-LAST:event_btnEditarVehiculoActionPerformed
+
+    private void btnActualizarVehiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarVehiculoActionPerformed
+        // TODO add your handling code here:
+        actualizarCatalogo();
+    }//GEN-LAST:event_btnActualizarVehiculoActionPerformed
+
+    private void btnClientesVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesVehiculosActionPerformed
+        // TODO add your handling code here:
+        abrirClientes();
+    }//GEN-LAST:event_btnClientesVehiculosActionPerformed
 
     /**
      * @param args the command line arguments
