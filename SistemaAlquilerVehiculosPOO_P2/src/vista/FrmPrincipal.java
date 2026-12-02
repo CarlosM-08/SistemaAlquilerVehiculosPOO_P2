@@ -138,6 +138,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnVehiculos.setIconTextGap(12);
         btnVehiculos.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnVehiculos.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnVehiculos.addActionListener(this::btnVehiculosActionPerformed);
 
         btnAlquileres.setBackground(new java.awt.Color(32, 59, 102));
         btnAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -460,6 +461,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         pnlAccesoVehiculos.setBackground(new java.awt.Color(255, 255, 255));
         pnlAccesoVehiculos.setPreferredSize(new java.awt.Dimension(430, 140));
+        pnlAccesoVehiculos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlAccesoVehiculosMouseClicked(evt);
+            }
+        });
 
         lblAccesoVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblAccesoVehiculos.setForeground(new java.awt.Color(16, 43, 80));
@@ -714,6 +720,16 @@ public class FrmPrincipal extends javax.swing.JFrame {
         abrirClientes();
     }//GEN-LAST:event_pnlAccesoClientesMouseClicked
 
+    private void btnVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVehiculosActionPerformed
+        // TODO add your handling code here:
+        abrirVehiculos();
+    }//GEN-LAST:event_btnVehiculosActionPerformed
+
+    private void pnlAccesoVehiculosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlAccesoVehiculosMouseClicked
+        // TODO add your handling code here:
+        abrirVehiculos();
+    }//GEN-LAST:event_pnlAccesoVehiculosMouseClicked
+
     //METODOS AGREGADOS
     private void confirmarSalida() {
         int opcion = javax.swing.JOptionPane.showConfirmDialog(
@@ -735,6 +751,16 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         formularioClientes.setLocationRelativeTo(null);
         formularioClientes.setVisible(true);
+
+        this.dispose();
+    }
+    
+    private void abrirVehiculos() {
+
+        FrmVehiculos formularioVehiculos = new FrmVehiculos(gestor);
+
+        formularioVehiculos.setLocationRelativeTo(null);
+        formularioVehiculos.setVisible(true);
 
         this.dispose();
     }
