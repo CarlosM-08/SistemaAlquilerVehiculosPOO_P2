@@ -45,18 +45,19 @@ public class FrmVehiculos extends javax.swing.JFrame {
         lblSubtituloVehiculos = new javax.swing.JLabel();
         sepEncabezadoVehiculos = new javax.swing.JSeparator();
         pnlCatalogoVehiculos = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblIconoTituloCatalogo = new javax.swing.JLabel();
+        lblTituloCatalogo = new javax.swing.JLabel();
         txtBuscarVehiculo = new javax.swing.JTextField();
         scrVehiculosRegistrados = new javax.swing.JScrollPane();
         tblVehiculosRegistrados = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnNuevoVehiculo = new javax.swing.JButton();
+        btnEditarVehiculo = new javax.swing.JButton();
+        btnActualizarVehiculo = new javax.swing.JButton();
         pnlResumenDisponibilidad = new javax.swing.JPanel();
         lblIconoResumenDisponibilidad = new javax.swing.JLabel();
         lblTituloResumenDisponibilidad = new javax.swing.JLabel();
         lblDetalleResumenDisponibilidad = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
         pnlTarjetaTotalVehiculos = new javax.swing.JPanel();
         lblIconoTotalVehiculos = new javax.swing.JLabel();
         lblTextoTotalVehiculos = new javax.swing.JLabel();
@@ -122,7 +123,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         btnVehiculosVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnVehiculosVehiculos.setForeground(new java.awt.Color(255, 255, 255));
         btnVehiculosVehiculos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/vehiculos.png"))); // NOI18N
-        btnVehiculosVehiculos.setText("Vehiculos");
+        btnVehiculosVehiculos.setText("Vehículos");
         btnVehiculosVehiculos.setFocusPainted(false);
         btnVehiculosVehiculos.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnVehiculosVehiculos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -260,13 +261,13 @@ public class FrmVehiculos extends javax.swing.JFrame {
         pnlCatalogoVehiculos.setBackground(new java.awt.Color(255, 255, 255));
         pnlCatalogoVehiculos.setPreferredSize(new java.awt.Dimension(930, 530));
 
-        jLabel1.setBackground(new java.awt.Color(214, 200, 250));
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/indicadores_y_tarjetas/48px/vehiculos_morado.png"))); // NOI18N
-        jLabel1.setOpaque(true);
+        lblIconoTituloCatalogo.setBackground(new java.awt.Color(214, 200, 250));
+        lblIconoTituloCatalogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/indicadores_y_tarjetas/48px/vehiculos_morado.png"))); // NOI18N
+        lblIconoTituloCatalogo.setOpaque(true);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(16, 43, 80));
-        jLabel2.setText("Vehículos disponibles");
+        lblTituloCatalogo.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTituloCatalogo.setForeground(new java.awt.Color(16, 43, 80));
+        lblTituloCatalogo.setText("Vehículos disponibles");
 
         txtBuscarVehiculo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtBuscarVehiculo.setForeground(new java.awt.Color(128, 128, 128));
@@ -285,7 +286,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Modelo", "Categoría", "Tarífa por día", "Estado"
+                "Modelo", "Categoría", "Tarifa por día", "Estado"
             }
         ) {
             Class[] types = new Class [] {
@@ -311,36 +312,36 @@ public class FrmVehiculos extends javax.swing.JFrame {
         tblVehiculosRegistrados.setSelectionForeground(new java.awt.Color(16, 43, 80));
         scrVehiculosRegistrados.setViewportView(tblVehiculosRegistrados);
 
-        jButton1.setBackground(new java.awt.Color(32, 59, 102));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/nuevo_blanco.png"))); // NOI18N
-        jButton1.setText("Nuevo");
-        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton1.setFocusPainted(false);
-        jButton1.setIconTextGap(8);
-        jButton1.setPreferredSize(new java.awt.Dimension(130, 42));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnNuevoVehiculo.setBackground(new java.awt.Color(32, 59, 102));
+        btnNuevoVehiculo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnNuevoVehiculo.setForeground(new java.awt.Color(255, 255, 255));
+        btnNuevoVehiculo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/nuevo_blanco.png"))); // NOI18N
+        btnNuevoVehiculo.setText("Nuevo");
+        btnNuevoVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnNuevoVehiculo.setFocusPainted(false);
+        btnNuevoVehiculo.setIconTextGap(8);
+        btnNuevoVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
+        btnNuevoVehiculo.addActionListener(this::btnNuevoVehiculoActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(234, 227, 250));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(105, 85, 172));
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/editar_morado.png"))); // NOI18N
-        jButton2.setText("Editar");
-        jButton2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton2.setFocusPainted(false);
-        jButton2.setIconTextGap(8);
-        jButton2.setPreferredSize(new java.awt.Dimension(130, 42));
+        btnEditarVehiculo.setBackground(new java.awt.Color(234, 227, 250));
+        btnEditarVehiculo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnEditarVehiculo.setForeground(new java.awt.Color(105, 85, 172));
+        btnEditarVehiculo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/editar_morado.png"))); // NOI18N
+        btnEditarVehiculo.setText("Editar");
+        btnEditarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEditarVehiculo.setFocusPainted(false);
+        btnEditarVehiculo.setIconTextGap(8);
+        btnEditarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
 
-        jButton3.setBackground(new java.awt.Color(252, 232, 221));
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(214, 91, 18));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/actualizar_naranja.png"))); // NOI18N
-        jButton3.setText("Actualizar");
-        jButton3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jButton3.setFocusPainted(false);
-        jButton3.setIconTextGap(8);
-        jButton3.setPreferredSize(new java.awt.Dimension(130, 42));
+        btnActualizarVehiculo.setBackground(new java.awt.Color(252, 232, 221));
+        btnActualizarVehiculo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnActualizarVehiculo.setForeground(new java.awt.Color(214, 91, 18));
+        btnActualizarVehiculo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/actualizar_naranja.png"))); // NOI18N
+        btnActualizarVehiculo.setText("Actualizar");
+        btnActualizarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnActualizarVehiculo.setFocusPainted(false);
+        btnActualizarVehiculo.setIconTextGap(8);
+        btnActualizarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
 
         pnlResumenDisponibilidad.setBackground(new java.awt.Color(221, 238, 255));
 
@@ -381,6 +382,9 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
+        jLabel3.setForeground(new java.awt.Color(68, 83, 107));
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/32px/buscar.png"))); // NOI18N
+
         javax.swing.GroupLayout pnlCatalogoVehiculosLayout = new javax.swing.GroupLayout(pnlCatalogoVehiculos);
         pnlCatalogoVehiculos.setLayout(pnlCatalogoVehiculosLayout);
         pnlCatalogoVehiculosLayout.setHorizontalGroup(
@@ -388,18 +392,21 @@ public class FrmVehiculos extends javax.swing.JFrame {
             .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtBuscarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, 427, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addComponent(txtBuscarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, 427, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel3))
+                    .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
+                        .addComponent(lblIconoTituloCatalogo)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel2))
+                        .addComponent(lblTituloCatalogo))
                     .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnNuevoVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnEditarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnActualizarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(pnlResumenDisponibilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(scrVehiculosRegistrados, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 890, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -410,24 +417,27 @@ public class FrmVehiculos extends javax.swing.JFrame {
             .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
+                    .addComponent(lblIconoTituloCatalogo)
                     .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
                         .addGap(10, 10, 10)
-                        .addComponent(jLabel2)))
+                        .addComponent(lblTituloCatalogo)))
                 .addGap(18, 18, 18)
-                .addComponent(txtBuscarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(scrVehiculosRegistrados, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addComponent(pnlResumenDisponibilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
-                        .addGap(35, 35, 35)
-                        .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(txtBuscarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(scrVehiculosRegistrados, javax.swing.GroupLayout.PREFERRED_SIZE, 227, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(pnlResumenDisponibilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
+                                .addGap(35, 35, 35)
+                                .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(btnNuevoVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnEditarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnActualizarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addComponent(jLabel3))
                 .addGap(104, 104, 104))
         );
 
@@ -481,7 +491,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         lblTextoDisponibles.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblTextoDisponibles.setForeground(new java.awt.Color(16, 43, 80));
-        lblTextoDisponibles.setText("Disponible");
+        lblTextoDisponibles.setText("Disponibles");
 
         lblValorDisponibles.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblValorDisponibles.setForeground(new java.awt.Color(16, 43, 80));
@@ -498,7 +508,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 .addGroup(pnlTarjetaDisponiblesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoDisponibles)
                     .addComponent(lblValorDisponibles))
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
         pnlTarjetaDisponiblesLayout.setVerticalGroup(
             pnlTarjetaDisponiblesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -561,7 +571,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         lblTextoTarifaPromedio.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         lblTextoTarifaPromedio.setForeground(new java.awt.Color(16, 43, 80));
-        lblTextoTarifaPromedio.setText("Tarifa Promedio");
+        lblTextoTarifaPromedio.setText("Tarifa promedio");
 
         lblValorTarifaPromedio.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblValorTarifaPromedio.setForeground(new java.awt.Color(16, 43, 80));
@@ -646,17 +656,17 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
     private void btnInicioVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioVehiculosActionPerformed
         // TODO add your handling code here:
-        regresarInicio();
+        
     }//GEN-LAST:event_btnInicioVehiculosActionPerformed
 
     private void btnSalirVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirVehiculosActionPerformed
         // TODO add your handling code here:
-        confirmarSalida();
+        
     }//GEN-LAST:event_btnSalirVehiculosActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnNuevoVehiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoVehiculoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnNuevoVehiculoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -684,22 +694,22 @@ public class FrmVehiculos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizarVehiculo;
     private javax.swing.JButton btnAlquileresVehiculos;
     private javax.swing.JButton btnClientesVehiculos;
+    private javax.swing.JButton btnEditarVehiculo;
     private javax.swing.JButton btnInicioVehiculos;
+    private javax.swing.JButton btnNuevoVehiculo;
     private javax.swing.JButton btnSalirVehiculos;
     private javax.swing.JButton btnVehiculosVehiculos;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel lblDetalleResumenDisponibilidad;
     private javax.swing.JLabel lblIconoAlquilados;
     private javax.swing.JLabel lblIconoDisponibles;
     private javax.swing.JLabel lblIconoEncabezadoVehiculos;
     private javax.swing.JLabel lblIconoResumenDisponibilidad;
     private javax.swing.JLabel lblIconoTarifaPromedio;
+    private javax.swing.JLabel lblIconoTituloCatalogo;
     private javax.swing.JLabel lblIconoTotalVehiculos;
     private javax.swing.JLabel lblLogoVehiculos;
     private javax.swing.JLabel lblNombreSistemaVehiculos;
@@ -708,6 +718,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
     private javax.swing.JLabel lblTextoDisponibles;
     private javax.swing.JLabel lblTextoTarifaPromedio;
     private javax.swing.JLabel lblTextoTotalVehiculos;
+    private javax.swing.JLabel lblTituloCatalogo;
     private javax.swing.JLabel lblTituloResumenDisponibilidad;
     private javax.swing.JLabel lblTituloVehiculos;
     private javax.swing.JLabel lblValorAlquilados;

@@ -131,7 +131,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnVehiculos.setForeground(new java.awt.Color(255, 255, 255));
         btnVehiculos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/vehiculos.png"))); // NOI18N
-        btnVehiculos.setText("Vehiculos");
+        btnVehiculos.setText("Vehículos");
         btnVehiculos.setFocusPainted(false);
         btnVehiculos.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnVehiculos.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);

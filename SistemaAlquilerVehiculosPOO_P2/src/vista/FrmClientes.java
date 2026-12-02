@@ -328,7 +328,7 @@ public class FrmClientes extends javax.swing.JFrame {
         btnVehiculosClientes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnVehiculosClientes.setForeground(new java.awt.Color(255, 255, 255));
         btnVehiculosClientes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/vehiculos.png"))); // NOI18N
-        btnVehiculosClientes.setText("Vehiculos");
+        btnVehiculosClientes.setText("Vehículos");
         btnVehiculosClientes.setFocusPainted(false);
         btnVehiculosClientes.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnVehiculosClientes.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
@@ -769,7 +769,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addGroup(pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoClientesInactivos)
                     .addComponent(lblCantidadClientesInactivos))
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
         pnlClientesInactivosLayout.setVerticalGroup(
             pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
