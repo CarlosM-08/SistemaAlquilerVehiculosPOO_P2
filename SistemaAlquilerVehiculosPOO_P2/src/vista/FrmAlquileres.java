@@ -28,21 +28,430 @@ public class FrmAlquileres extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlMenuLateralAlquileres = new javax.swing.JPanel();
+        lblLogoAlquileres = new javax.swing.JLabel();
+        lblNombreSistemaAlquileres = new javax.swing.JLabel();
+        sepLogoMenuAlquileres = new javax.swing.JSeparator();
+        btnInicioAlquileres = new javax.swing.JButton();
+        btnClientesAlquileres = new javax.swing.JButton();
+        btnVehiculosAlquileres = new javax.swing.JButton();
+        btnAlquileresAlquileres = new javax.swing.JButton();
+        sepOpcionesAlquileres = new javax.swing.JButton();
+        btnSalirAlquileres = new javax.swing.JSeparator();
+        pnlPrincipalAlquileres = new javax.swing.JPanel();
+        pnlEncabezadoAlquileres = new javax.swing.JPanel();
+        lblIconoEncabezadoAlquileres = new javax.swing.JLabel();
+        lblTituloAlquileres = new javax.swing.JLabel();
+        lblSubtituloAlquileres = new javax.swing.JLabel();
+        sepEncabezadoAlquileres = new javax.swing.JSeparator();
+        pnlRegistroAlquileres = new javax.swing.JPanel();
+        lblIconoRegistroAlquiler = new javax.swing.JLabel();
+        lblTituloRegistroAlquiler = new javax.swing.JLabel();
+        sepRegistroAlquiler = new javax.swing.JSeparator();
+        lblClienteAlquiler = new javax.swing.JLabel();
+        cmbClienteAlquiler = new javax.swing.JComboBox<>();
+        lblVehiculoAlquiler = new javax.swing.JLabel();
+        cmbVehiculoAlquiler = new javax.swing.JComboBox<>();
+        lblDiasAlquiler = new javax.swing.JLabel();
+        spnDiasAlquiler = new javax.swing.JSpinner();
+        lblFechaAlquiler = new javax.swing.JLabel();
+        txtFechaAlquiler = new javax.swing.JTextField();
+        lblFechaDevolucion = new javax.swing.JLabel();
+        txtFechaDevolucion = new javax.swing.JTextField();
+        pnlTotalPagarAlquiler = new javax.swing.JPanel();
+        lblTextoTotalPagar = new javax.swing.JLabel();
+        lblValorTotalPagar = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Gestión de Alquileres");
+        setPreferredSize(new java.awt.Dimension(1200, 700));
+        setResizable(false);
+
+        pnlMenuLateralAlquileres.setBackground(new java.awt.Color(16, 43, 80));
+        pnlMenuLateralAlquileres.setPreferredSize(new java.awt.Dimension(230, 700));
+
+        lblLogoAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLogoAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/96px/logo_automovil.png"))); // NOI18N
+
+        lblNombreSistemaAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblNombreSistemaAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        lblNombreSistemaAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNombreSistemaAlquileres.setText("<html><center>Alquiler de<br>Vehículos</center></html>");
+
+        sepLogoMenuAlquileres.setBackground(new java.awt.Color(111, 163, 220));
+        sepLogoMenuAlquileres.setForeground(new java.awt.Color(111, 163, 220));
+
+        btnInicioAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        btnInicioAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnInicioAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        btnInicioAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/inicio.png"))); // NOI18N
+        btnInicioAlquileres.setText("Inicio");
+        btnInicioAlquileres.setFocusPainted(false);
+        btnInicioAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnInicioAlquileres.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnInicioAlquileres.setIconTextGap(12);
+        btnInicioAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
+        btnInicioAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnInicioAlquileres.addActionListener(this::btnInicioAlquileresActionPerformed);
+
+        btnClientesAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        btnClientesAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnClientesAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        btnClientesAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/clientes.png"))); // NOI18N
+        btnClientesAlquileres.setText("Clientes");
+        btnClientesAlquileres.setFocusPainted(false);
+        btnClientesAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnClientesAlquileres.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnClientesAlquileres.setIconTextGap(12);
+        btnClientesAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
+        btnClientesAlquileres.setOpaque(true);
+        btnClientesAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnClientesAlquileres.addActionListener(this::btnClientesAlquileresActionPerformed);
+
+        btnVehiculosAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        btnVehiculosAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnVehiculosAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        btnVehiculosAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/vehiculos.png"))); // NOI18N
+        btnVehiculosAlquileres.setText("Vehículos");
+        btnVehiculosAlquileres.setFocusPainted(false);
+        btnVehiculosAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnVehiculosAlquileres.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnVehiculosAlquileres.setIconTextGap(12);
+        btnVehiculosAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
+        btnVehiculosAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+
+        btnAlquileresAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        btnAlquileresAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnAlquileresAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        btnAlquileresAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/alquileres.png"))); // NOI18N
+        btnAlquileresAlquileres.setText("Alquileres");
+        btnAlquileresAlquileres.setFocusPainted(false);
+        btnAlquileresAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnAlquileresAlquileres.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnAlquileresAlquileres.setIconTextGap(12);
+        btnAlquileresAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
+        btnAlquileresAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+
+        sepOpcionesAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        sepOpcionesAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        sepOpcionesAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        sepOpcionesAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/24px/salir.png"))); // NOI18N
+        sepOpcionesAlquileres.setText("SALIR");
+        sepOpcionesAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sepOpcionesAlquileres.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        sepOpcionesAlquileres.setIconTextGap(12);
+        sepOpcionesAlquileres.setMargin(new java.awt.Insets(2, 15, 3, 2));
+        sepOpcionesAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        sepOpcionesAlquileres.addActionListener(this::sepOpcionesAlquileresActionPerformed);
+
+        btnSalirAlquileres.setForeground(new java.awt.Color(111, 163, 220));
+
+        javax.swing.GroupLayout pnlMenuLateralAlquileresLayout = new javax.swing.GroupLayout(pnlMenuLateralAlquileres);
+        pnlMenuLateralAlquileres.setLayout(pnlMenuLateralAlquileresLayout);
+        pnlMenuLateralAlquileresLayout.setHorizontalGroup(
+            pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMenuLateralAlquileresLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMenuLateralAlquileresLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblLogoAlquileres)
+                            .addComponent(lblNombreSistemaAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(66, 66, 66))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMenuLateralAlquileresLayout.createSequentialGroup()
+                        .addGroup(pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnInicioAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(sepLogoMenuAlquileres, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnClientesAlquileres, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(19, 19, 19))
+                    .addGroup(pnlMenuLateralAlquileresLayout.createSequentialGroup()
+                        .addGroup(pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(sepOpcionesAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnAlquileresAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnVehiculosAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnSalirAlquileres))
+                        .addGap(0, 0, Short.MAX_VALUE))))
+        );
+        pnlMenuLateralAlquileresLayout.setVerticalGroup(
+            pnlMenuLateralAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMenuLateralAlquileresLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addComponent(lblLogoAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblNombreSistemaAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(sepLogoMenuAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(54, 54, 54)
+                .addComponent(btnInicioAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnClientesAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnVehiculosAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnAlquileresAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnSalirAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(sepOpcionesAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(171, Short.MAX_VALUE))
+        );
+
+        pnlPrincipalAlquileres.setBackground(new java.awt.Color(243, 246, 252));
+        pnlPrincipalAlquileres.setPreferredSize(new java.awt.Dimension(970, 0));
+
+        pnlEncabezadoAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+
+        lblIconoEncabezadoAlquileres.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/menu/64px/panel_principal.png"))); // NOI18N
+
+        lblTituloAlquileres.setBackground(new java.awt.Color(32, 59, 102));
+        lblTituloAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTituloAlquileres.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblTituloAlquileres.setText("Gestión de Alquileres");
+
+        lblSubtituloAlquileres.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSubtituloAlquileres.setForeground(new java.awt.Color(205, 220, 241));
+        lblSubtituloAlquileres.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblSubtituloAlquileres.setText("Registro y control de alquileres");
+
+        sepEncabezadoAlquileres.setForeground(new java.awt.Color(205, 220, 241));
+        sepEncabezadoAlquileres.setOrientation(javax.swing.SwingConstants.VERTICAL);
+
+        javax.swing.GroupLayout pnlEncabezadoAlquileresLayout = new javax.swing.GroupLayout(pnlEncabezadoAlquileres);
+        pnlEncabezadoAlquileres.setLayout(pnlEncabezadoAlquileresLayout);
+        pnlEncabezadoAlquileresLayout.setHorizontalGroup(
+            pnlEncabezadoAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEncabezadoAlquileresLayout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addComponent(lblIconoEncabezadoAlquileres)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(sepEncabezadoAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 11, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEncabezadoAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTituloAlquileres)
+                    .addComponent(lblSubtituloAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(588, Short.MAX_VALUE))
+        );
+        pnlEncabezadoAlquileresLayout.setVerticalGroup(
+            pnlEncabezadoAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEncabezadoAlquileresLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(pnlEncabezadoAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(sepEncabezadoAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlEncabezadoAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(lblIconoEncabezadoAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlEncabezadoAlquileresLayout.createSequentialGroup()
+                            .addComponent(lblTituloAlquileres)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lblSubtituloAlquileres))))
+                .addContainerGap(22, Short.MAX_VALUE))
+        );
+
+        pnlRegistroAlquileres.setBackground(new java.awt.Color(255, 255, 255));
+        pnlRegistroAlquileres.setPreferredSize(new java.awt.Dimension(300, 515));
+
+        lblIconoRegistroAlquiler.setBackground(new java.awt.Color(189, 224, 255));
+        lblIconoRegistroAlquiler.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblIconoRegistroAlquiler.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/indicadores_y_tarjetas/48px/alquileres_azul.png"))); // NOI18N
+        lblIconoRegistroAlquiler.setOpaque(true);
+
+        lblTituloRegistroAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblTituloRegistroAlquiler.setForeground(new java.awt.Color(32, 59, 102));
+        lblTituloRegistroAlquiler.setText("Registrar alquiler");
+
+        sepRegistroAlquiler.setBackground(new java.awt.Color(220, 226, 236));
+        sepRegistroAlquiler.setForeground(new java.awt.Color(220, 226, 236));
+
+        lblClienteAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblClienteAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        lblClienteAlquiler.setText("Cliente:");
+
+        cmbClienteAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbClienteAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        cmbClienteAlquiler.setPreferredSize(new java.awt.Dimension(260, 30));
+
+        lblVehiculoAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblVehiculoAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        lblVehiculoAlquiler.setText("Vehículo:");
+
+        cmbVehiculoAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbVehiculoAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        cmbVehiculoAlquiler.setPreferredSize(new java.awt.Dimension(260, 30));
+
+        lblDiasAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblDiasAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        lblDiasAlquiler.setText("Cantidad de días:");
+
+        spnDiasAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        spnDiasAlquiler.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
+        spnDiasAlquiler.setPreferredSize(new java.awt.Dimension(260, 30));
+
+        lblFechaAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblFechaAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        lblFechaAlquiler.setText("Fecha de alquiler:");
+
+        txtFechaAlquiler.setEditable(false);
+        txtFechaAlquiler.setBackground(new java.awt.Color(243, 246, 252));
+        txtFechaAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtFechaAlquiler.setForeground(new java.awt.Color(16, 43, 80));
+        txtFechaAlquiler.setPreferredSize(new java.awt.Dimension(260, 25));
+
+        lblFechaDevolucion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblFechaDevolucion.setForeground(new java.awt.Color(16, 43, 80));
+        lblFechaDevolucion.setText("Fecha de devolución:");
+
+        txtFechaDevolucion.setEditable(false);
+        txtFechaDevolucion.setBackground(new java.awt.Color(243, 246, 252));
+        txtFechaDevolucion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtFechaDevolucion.setForeground(new java.awt.Color(16, 43, 80));
+        txtFechaDevolucion.setPreferredSize(new java.awt.Dimension(260, 25));
+
+        pnlTotalPagarAlquiler.setBackground(new java.awt.Color(221, 238, 255));
+        pnlTotalPagarAlquiler.setPreferredSize(new java.awt.Dimension(260, 45));
+
+        lblTextoTotalPagar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTextoTotalPagar.setForeground(new java.awt.Color(16, 43, 80));
+        lblTextoTotalPagar.setText("Total a pagar:");
+
+        lblValorTotalPagar.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblValorTotalPagar.setForeground(new java.awt.Color(16, 43, 80));
+        lblValorTotalPagar.setText("$0.00");
+
+        javax.swing.GroupLayout pnlTotalPagarAlquilerLayout = new javax.swing.GroupLayout(pnlTotalPagarAlquiler);
+        pnlTotalPagarAlquiler.setLayout(pnlTotalPagarAlquilerLayout);
+        pnlTotalPagarAlquilerLayout.setHorizontalGroup(
+            pnlTotalPagarAlquilerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTotalPagarAlquilerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTextoTotalPagar)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 96, Short.MAX_VALUE)
+                .addComponent(lblValorTotalPagar)
+                .addContainerGap())
+        );
+        pnlTotalPagarAlquilerLayout.setVerticalGroup(
+            pnlTotalPagarAlquilerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTotalPagarAlquilerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlTotalPagarAlquilerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTextoTotalPagar)
+                    .addComponent(lblValorTotalPagar))
+                .addContainerGap(9, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout pnlRegistroAlquileresLayout = new javax.swing.GroupLayout(pnlRegistroAlquileres);
+        pnlRegistroAlquileres.setLayout(pnlRegistroAlquileresLayout);
+        pnlRegistroAlquileresLayout.setHorizontalGroup(
+            pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(lblFechaDevolucion)
+                        .addComponent(lblFechaAlquiler)
+                        .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblDiasAlquiler)
+                        .addComponent(cmbVehiculoAlquiler, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblVehiculoAlquiler)
+                        .addComponent(cmbClienteAlquiler, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblClienteAlquiler)
+                        .addComponent(sepRegistroAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
+                            .addComponent(lblIconoRegistroAlquiler)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(lblTituloRegistroAlquiler))
+                        .addComponent(txtFechaAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(22, Short.MAX_VALUE))
+        );
+        pnlRegistroAlquileresLayout.setVerticalGroup(
+            pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconoRegistroAlquiler)
+                    .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
+                        .addGap(11, 11, 11)
+                        .addComponent(lblTituloRegistroAlquiler)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(sepRegistroAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblClienteAlquiler)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbClienteAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(lblVehiculoAlquiler)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbVehiculoAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(lblDiasAlquiler)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(lblFechaAlquiler)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtFechaAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(lblFechaDevolucion)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(65, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout pnlPrincipalAlquileresLayout = new javax.swing.GroupLayout(pnlPrincipalAlquileres);
+        pnlPrincipalAlquileres.setLayout(pnlPrincipalAlquileresLayout);
+        pnlPrincipalAlquileresLayout.setHorizontalGroup(
+            pnlPrincipalAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlEncabezadoAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnlPrincipalAlquileresLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(pnlRegistroAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlPrincipalAlquileresLayout.setVerticalGroup(
+            pnlPrincipalAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrincipalAlquileresLayout.createSequentialGroup()
+                .addComponent(pnlEncabezadoAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(pnlRegistroAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlMenuLateralAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(pnlPrincipalAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, 964, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pnlMenuLateralAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, 702, Short.MAX_VALUE)
+            .addComponent(pnlPrincipalAlquileres, javax.swing.GroupLayout.DEFAULT_SIZE, 702, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnInicioAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioAlquileresActionPerformed
+        // TODO add your handling code here:
+        regresarInicio();
+    }//GEN-LAST:event_btnInicioAlquileresActionPerformed
+
+    private void btnClientesAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesAlquileresActionPerformed
+        // TODO add your handling code here:
+        abrirClientes();
+    }//GEN-LAST:event_btnClientesAlquileresActionPerformed
+
+    private void sepOpcionesAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sepOpcionesAlquileresActionPerformed
+        // TODO add your handling code here:
+        confirmarSalida();
+    }//GEN-LAST:event_sepOpcionesAlquileresActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +479,50 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAlquileresAlquileres;
+    private javax.swing.JButton btnClientesAlquileres;
+    private javax.swing.JButton btnInicioAlquileres;
+    private javax.swing.JSeparator btnSalirAlquileres;
+    private javax.swing.JButton btnVehiculosAlquileres;
+    private javax.swing.JComboBox<String> cmbClienteAlquiler;
+    private javax.swing.JComboBox<String> cmbVehiculoAlquiler;
+    private javax.swing.JLabel lblClienteAlquiler;
+    private javax.swing.JLabel lblDiasAlquiler;
+    private javax.swing.JLabel lblFechaAlquiler;
+    private javax.swing.JLabel lblFechaDevolucion;
+    private javax.swing.JLabel lblIconoEncabezadoAlquileres;
+    private javax.swing.JLabel lblIconoEncabezadoVehiculos;
+    private javax.swing.JLabel lblIconoEncabezadoVehiculos1;
+    private javax.swing.JLabel lblIconoRegistroAlquiler;
+    private javax.swing.JLabel lblLogoAlquileres;
+    private javax.swing.JLabel lblNombreSistemaAlquileres;
+    private javax.swing.JLabel lblSubtituloAlquileres;
+    private javax.swing.JLabel lblSubtituloVehiculos;
+    private javax.swing.JLabel lblSubtituloVehiculos1;
+    private javax.swing.JLabel lblTextoTotalPagar;
+    private javax.swing.JLabel lblTituloAlquileres;
+    private javax.swing.JLabel lblTituloRegistroAlquiler;
+    private javax.swing.JLabel lblTituloVehiculos;
+    private javax.swing.JLabel lblTituloVehiculos1;
+    private javax.swing.JLabel lblValorTotalPagar;
+    private javax.swing.JLabel lblVehiculoAlquiler;
+    private javax.swing.JPanel pnlEncabezadoAlquileres;
+    private javax.swing.JPanel pnlEncabezadoVehiculos;
+    private javax.swing.JPanel pnlEncabezadoVehiculos1;
+    private javax.swing.JPanel pnlMenuLateralAlquileres;
+    private javax.swing.JPanel pnlPrincipalAlquileres;
+    private javax.swing.JPanel pnlPrincipalVehiculos;
+    private javax.swing.JPanel pnlPrincipalVehiculos1;
+    private javax.swing.JPanel pnlRegistroAlquileres;
+    private javax.swing.JPanel pnlTotalPagarAlquiler;
+    private javax.swing.JSeparator sepEncabezadoAlquileres;
+    private javax.swing.JSeparator sepEncabezadoVehiculos;
+    private javax.swing.JSeparator sepEncabezadoVehiculos1;
+    private javax.swing.JSeparator sepLogoMenuAlquileres;
+    private javax.swing.JButton sepOpcionesAlquileres;
+    private javax.swing.JSeparator sepRegistroAlquiler;
+    private javax.swing.JSpinner spnDiasAlquiler;
+    private javax.swing.JTextField txtFechaAlquiler;
+    private javax.swing.JTextField txtFechaDevolucion;
     // End of variables declaration//GEN-END:variables
 }
