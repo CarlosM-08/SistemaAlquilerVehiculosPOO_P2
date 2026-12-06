@@ -227,6 +227,13 @@ public class FrmClientes extends javax.swing.JFrame {
 
         this.dispose();
     }
+ 
+    private void abrirAlquileres() {
+        FrmAlquileres frm = new FrmAlquileres(gestor);
+        frm.setLocationRelativeTo(null);
+        frm.setVisible(true);
+        dispose();
+    }
 
 
     /**
@@ -358,6 +365,7 @@ public class FrmClientes extends javax.swing.JFrame {
         btnAlquileresClientes.setIconTextGap(12);
         btnAlquileresClientes.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnAlquileresClientes.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnAlquileresClientes.addActionListener(this::btnAlquileresClientesActionPerformed);
 
         btnSalirClientes.setBackground(new java.awt.Color(32, 59, 102));
         btnSalirClientes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -780,7 +788,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addGroup(pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoClientesInactivos)
                     .addComponent(lblCantidadClientesInactivos))
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
         pnlClientesInactivosLayout.setVerticalGroup(
             pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -921,6 +929,11 @@ public class FrmClientes extends javax.swing.JFrame {
         // TODO add your handling code here:
         abrirVehiculos();
     }//GEN-LAST:event_btnVehiculosClientesActionPerformed
+
+    private void btnAlquileresClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlquileresClientesActionPerformed
+        // TODO add your handling code here:
+        abrirAlquileres();
+    }//GEN-LAST:event_btnAlquileresClientesActionPerformed
 
     /**
      * @param args the command line arguments

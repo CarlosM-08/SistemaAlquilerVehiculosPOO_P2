@@ -28,8 +28,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     public FrmPrincipal(GestorAlquileres gestor) {
         initComponents();
-        this.gestor = gestor;
-        cargarCatalogoInicial();
+        this.gestor = gestor;        
         actualizarIndicadores();
     }//Fin del construtor
 
@@ -151,6 +150,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         btnAlquileres.setIconTextGap(12);
         btnAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnAlquileres.addActionListener(this::btnAlquileresActionPerformed);
 
         btnSalir.setBackground(new java.awt.Color(32, 59, 102));
         btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -520,6 +520,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
         pnlAccesoAlquileres.setBackground(new java.awt.Color(255, 255, 255));
         pnlAccesoAlquileres.setPreferredSize(new java.awt.Dimension(430, 140));
+        pnlAccesoAlquileres.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlAccesoAlquileresMouseClicked(evt);
+            }
+        });
 
         lblAccesoAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblAccesoAlquileres.setForeground(new java.awt.Color(16, 43, 80));
@@ -730,6 +735,16 @@ public class FrmPrincipal extends javax.swing.JFrame {
         abrirVehiculos();
     }//GEN-LAST:event_pnlAccesoVehiculosMouseClicked
 
+    private void btnAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlquileresActionPerformed
+        // TODO add your handling code here:
+        abrirAlquileres();
+    }//GEN-LAST:event_btnAlquileresActionPerformed
+
+    private void pnlAccesoAlquileresMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlAccesoAlquileresMouseClicked
+        // TODO add your handling code here:
+        abrirAlquileres();
+    }//GEN-LAST:event_pnlAccesoAlquileresMouseClicked
+
     //METODOS AGREGADOS
     private void confirmarSalida() {
         int opcion = javax.swing.JOptionPane.showConfirmDialog(
@@ -781,25 +796,13 @@ public class FrmPrincipal extends javax.swing.JFrame {
         lblTotalClientes.setText(String.valueOf(totalClientes));
         lblTotalVehiculos.setText(String.valueOf(totalVehiculos));
         lblTotalAlquileres.setText(String.valueOf(alquileresActivos));
-    }
-    
-    private void cargarCatalogoInicial() {
+    }    
 
-        if (gestor.obtenerVehiculos().isEmpty()) {
-
-            Vehiculo vehiculo1 = new VehiculoEconomico(
-                    "Toyota Corolla", 30.00, true);
-
-            Vehiculo vehiculo2 = new VehiculoSUV(
-                    "Toyota RAV4", 50.00, true);
-
-            Vehiculo vehiculo3 = new VehiculoPickup(
-                    "Toyota Hilux", 55.00, true);
-
-            gestor.registrarVehiculo(vehiculo1);
-            gestor.registrarVehiculo(vehiculo2);
-            gestor.registrarVehiculo(vehiculo3);
-        }
+    private void abrirAlquileres() {
+        FrmAlquileres ventana = new FrmAlquileres(gestor);
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+        this.dispose();
     }
 
     /**

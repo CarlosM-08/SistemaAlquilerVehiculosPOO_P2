@@ -3,21 +3,426 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
+import servicio.GestorAlquileres;
+import modelo.Cliente;
+import modelo.Vehiculo;
+import java.time.LocalDate;
+import javax.swing.JOptionPane;
+import modelo.Alquiler;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableRowSorter;
+import javax.swing.RowFilter;
+import modelo.VehiculoEconomico;
+import modelo.VehiculoPickup;
+import modelo.VehiculoSUV;
 
 /**
  *
  * @author cmu08_12mttuz
  */
 public class FrmAlquileres extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmAlquileres.class.getName());
+    private GestorAlquileres gestor;
+    private TableRowSorter<DefaultTableModel> ordenador;
 
     /**
      * Creates new form FrmAlquileres
      */
     public FrmAlquileres() {
-        initComponents();
+        this(new GestorAlquileres());
     }
+
+    public FrmAlquileres(GestorAlquileres gestor) {
+        initComponents();
+        this.gestor = gestor;
+
+        configurarTabla();
+        cargarClientes();
+        cargarVehiculos();
+        actualizarFechas();
+        cargarAlquileres();
+        actualizarIndicadores();
+        cargarCatalogoInicial();
+
+        ordenador = new TableRowSorter<>(
+                (DefaultTableModel) tblHistorialAlquileres.getModel());
+
+        tblHistorialAlquileres.setRowSorter(ordenador);
+
+    }//Fin del Constructor
+
+    //METODOS AGREGADOS
+    private void cargarClientes() {
+        cmbClienteAlquiler.removeAllItems();
+
+        for (Cliente cliente : gestor.obtenerClientes()) {
+            cmbClienteAlquiler.addItem(cliente.getNombre()
+                    + " - " + cliente.getIdentidad());
+        }
+
+        cmbClienteAlquiler.setSelectedIndex(-1);
+    }
+
+    private void cargarVehiculos() {
+        cmbVehiculoAlquiler.removeAllItems();
+
+        for (Vehiculo vehiculo : gestor.obtenerVehiculos()) {
+            if (vehiculo.isDisponible()) {
+                cmbVehiculoAlquiler.addItem(vehiculo.getModelo());
+            }
+        }
+
+        cmbVehiculoAlquiler.setSelectedIndex(-1);
+    }
+
+    private void actualizarFechas() {
+        int dias = (int) spnDiasAlquiler.getValue();
+
+        LocalDate fechaAlquiler = LocalDate.now();
+        LocalDate fechaDevolucion = fechaAlquiler.plusDays(dias);
+
+        txtFechaAlquiler.setText(fechaAlquiler.toString());
+        txtFechaDevolucion.setText(fechaDevolucion.toString());
+    }
+
+    private Vehiculo obtenerVehiculoSeleccionado() {
+        int indice = cmbVehiculoAlquiler.getSelectedIndex();
+
+        if (indice == -1) {
+            return null;
+        }
+
+        int posicion = 0;
+
+        for (Vehiculo vehiculo : gestor.obtenerVehiculos()) {
+            if (vehiculo.isDisponible()) {
+                if (posicion == indice) {
+                    return vehiculo;
+                }
+                posicion++;
+            }
+        }
+
+        return null;
+    }
+
+    private void calcularTotal() {
+        Vehiculo vehiculo = obtenerVehiculoSeleccionado();
+
+        if (vehiculo == null) {
+            lblValorTotalPagar.setText("$0.00");
+            return;
+        }
+
+        int dias = (int) spnDiasAlquiler.getValue();
+        double total = vehiculo.getTarifaDiaria() * dias;
+
+        lblValorTotalPagar.setText(String.format("$%.2f", total));
+    }
+
+    private void regresarInicio() {
+        FrmPrincipal ventana = new FrmPrincipal(gestor);
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+        this.dispose();
+    }
+
+    private void abrirClientes() {
+        FrmClientes ventana = new FrmClientes(gestor);
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+        this.dispose();
+    }
+
+    private void abrirVehiculos() {
+        FrmVehiculos ventana = new FrmVehiculos(gestor);
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+        this.dispose();
+    }
+
+    private void abrirAlquileres() {
+        FrmAlquileres ventana = new FrmAlquileres(gestor);
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+        this.dispose();
+    }
+
+    private void confirmarSalida() {
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea salir del sistema?",
+                "Confirmar salida",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (opcion == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }
+
+    private Cliente obtenerClienteSeleccionado() {
+        int indice = cmbClienteAlquiler.getSelectedIndex();
+
+        if (indice == -1) {
+            return null;
+        }
+
+        return gestor.obtenerClientes().get(indice);
+    }
+
+    private void registrarAlquiler() {
+        try {
+            Cliente cliente = obtenerClienteSeleccionado();
+            Vehiculo vehiculo = obtenerVehiculoSeleccionado();
+            int dias = (int) spnDiasAlquiler.getValue();
+
+            if (cliente == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar un cliente.");
+            }
+
+            if (vehiculo == null) {
+                throw new IllegalArgumentException(
+                        "Debe seleccionar un vehículo.");
+            }
+
+            gestor.registrarAlquiler(cliente, vehiculo, dias);
+
+            cargarVehiculos();
+            calcularTotal();
+            cargarAlquileres();
+            actualizarIndicadores();
+            limpiarCampos();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Alquiler registrado correctamente.",
+                    "Registro de alquiler",
+                    JOptionPane.INFORMATION_MESSAGE);
+
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Error de registro",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void cargarAlquileres() {
+        DefaultTableModel modelo
+                = (DefaultTableModel) tblHistorialAlquileres.getModel();
+
+        modelo.setRowCount(0);
+
+        for (Alquiler alquiler : gestor.obtenerAlquileres()) {
+            modelo.addRow(new Object[]{
+                alquiler.getCliente().getNombre(),
+                alquiler.getVehiculo().getModelo(),
+                alquiler.getDias(),
+                alquiler.getFechaAlquiler().toString(),
+                alquiler.getFechaDevolucion().toString(),
+                alquiler.getTotal(),
+                alquiler.isActivo() ? "Activo" : "Finalizado"
+            });
+        }
+    }
+
+    private void configurarTabla() {
+        // Configurar encabezado
+        tblHistorialAlquileres.getTableHeader().setBackground(
+                new java.awt.Color(224, 221, 246));
+
+        tblHistorialAlquileres.getTableHeader().setForeground(
+                new java.awt.Color(16, 43, 80));
+
+        tblHistorialAlquileres.getTableHeader().setFont(
+                new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+
+        // Configurar alineación
+        DefaultTableCellRenderer centrado
+                = new DefaultTableCellRenderer();
+
+        centrado.setHorizontalAlignment(
+                javax.swing.SwingConstants.CENTER);
+
+        tblHistorialAlquileres.getColumnModel().getColumn(2)
+                .setCellRenderer(centrado);
+
+        tblHistorialAlquileres.getColumnModel().getColumn(3)
+                .setCellRenderer(centrado);
+
+        tblHistorialAlquileres.getColumnModel().getColumn(4)
+                .setCellRenderer(centrado);
+
+        // Configurar ancho de columnas
+        int[] anchos = {105, 105, 35, 80, 80, 65, 80};
+
+        for (int i = 0; i < anchos.length; i++) {
+            tblHistorialAlquileres.getColumnModel().getColumn(i)
+                    .setPreferredWidth(anchos[i]);
+        }
+
+        // Configurar formato monetario
+        DefaultTableCellRenderer moneda = new DefaultTableCellRenderer() {
+            @Override
+            protected void setValue(Object value) {
+                if (value instanceof Number) {
+                    setText(String.format("$%.2f",
+                            ((Number) value).doubleValue()));
+                } else {
+                    super.setValue(value);
+                }
+            }
+        };
+
+        moneda.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        tblHistorialAlquileres.getColumnModel().getColumn(5)
+                .setCellRenderer(moneda);
+
+        // Configurar colores de los estados
+        DefaultTableCellRenderer estado = new DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(
+                    javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus,
+                    int row, int column) {
+
+                super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+                if (!isSelected) {
+                    if ("Activo".equals(value)) {
+                        setBackground(new java.awt.Color(255, 216, 194));
+                        setForeground(new java.awt.Color(156, 70, 20));
+                    } else {
+                        setBackground(new java.awt.Color(214, 213, 250));
+                        setForeground(new java.awt.Color(16, 43, 80));
+                    }
+                }
+
+                return this;
+            }
+        };
+
+        tblHistorialAlquileres.getColumnModel().getColumn(6)
+                .setCellRenderer(estado);
+    }
+    
+    private void actualizarIndicadores() {
+        int activos = 0;
+        int finalizados = 0;
+        double ingresos = 0;
+
+        for (Alquiler alquiler : gestor.obtenerAlquileres()) {
+            if (alquiler.isActivo()) {
+                activos++;
+            } else {
+                finalizados++;
+            }
+
+            ingresos += alquiler.getTotal();
+        }
+
+        lblValorActivos.setText(String.valueOf(activos));
+        lblValorFinalizados.setText(String.valueOf(finalizados));
+        lblValorIngresos.setText(String.format("$%.2f", ingresos));
+    }
+    
+    private void limpiarCampos() {
+        cmbClienteAlquiler.setSelectedIndex(-1);
+        cmbVehiculoAlquiler.setSelectedIndex(-1);
+        spnDiasAlquiler.setValue(1);
+
+        actualizarFechas();
+        calcularTotal();
+    }
+    
+    private void filtrarAlquileres() {
+        String texto = txtBuscarAlquileres.getText().trim();
+
+        if (texto.isEmpty()) {
+            ordenador.setRowFilter(null);
+        } else {
+            ordenador.setRowFilter(RowFilter.regexFilter(
+                    "(?i)" + java.util.regex.Pattern.quote(texto)));
+        }
+    }
+
+    private void finalizarAlquiler() {
+        int filaSeleccionada = tblHistorialAlquileres.getSelectedRow();
+
+        if (filaSeleccionada == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Debe seleccionar un alquiler.",
+                    "Finalizar alquiler",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int filaModelo = tblHistorialAlquileres
+                .convertRowIndexToModel(filaSeleccionada);
+
+        Alquiler alquiler = gestor.obtenerAlquileres().get(filaModelo);
+
+        if (!alquiler.isActivo()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El alquiler seleccionado ya fue finalizado.",
+                    "Finalizar alquiler",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea finalizar el alquiler seleccionado?",
+                "Confirmar finalización",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (opcion == JOptionPane.YES_OPTION) {
+            gestor.finalizarAlquiler(alquiler);
+
+            cargarVehiculos();
+            cargarAlquileres();
+            actualizarIndicadores();
+            calcularTotal();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Alquiler finalizado correctamente.",
+                    "Finalizar alquiler",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    
+    private void cargarCatalogoInicial() {
+
+        if (gestor.obtenerVehiculos().isEmpty()) {
+
+            Vehiculo vehiculo1 = new VehiculoEconomico(
+                    "Toyota Corolla", 30.00, true);
+
+            Vehiculo vehiculo2 = new VehiculoSUV(
+                    "Toyota RAV4", 50.00, true);
+
+            Vehiculo vehiculo3 = new VehiculoPickup(
+                    "Toyota Hilux", 55.00, true);
+
+            gestor.registrarVehiculo(vehiculo1);
+            gestor.registrarVehiculo(vehiculo2);
+            gestor.registrarVehiculo(vehiculo3);
+        }
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -141,6 +546,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnVehiculosAlquileres.setIconTextGap(12);
         btnVehiculosAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnVehiculosAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnVehiculosAlquileres.addActionListener(this::btnVehiculosAlquileresActionPerformed);
 
         btnAlquileresAlquileres.setBackground(new java.awt.Color(32, 59, 102));
         btnAlquileresAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -153,6 +559,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnAlquileresAlquileres.setIconTextGap(12);
         btnAlquileresAlquileres.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnAlquileresAlquileres.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnAlquileresAlquileres.addActionListener(this::btnAlquileresAlquileresActionPerformed);
 
         btnSalirAlquileres.setBackground(new java.awt.Color(32, 59, 102));
         btnSalirAlquileres.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -300,6 +707,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         cmbVehiculoAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         cmbVehiculoAlquiler.setForeground(new java.awt.Color(16, 43, 80));
         cmbVehiculoAlquiler.setPreferredSize(new java.awt.Dimension(260, 30));
+        cmbVehiculoAlquiler.addActionListener(this::cmbVehiculoAlquilerActionPerformed);
 
         lblDiasAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblDiasAlquiler.setForeground(new java.awt.Color(16, 43, 80));
@@ -308,6 +716,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         spnDiasAlquiler.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         spnDiasAlquiler.setModel(new javax.swing.SpinnerNumberModel(1, 1, null, 1));
         spnDiasAlquiler.setPreferredSize(new java.awt.Dimension(260, 30));
+        spnDiasAlquiler.addChangeListener(this::spnDiasAlquilerStateChanged);
 
         lblFechaAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblFechaAlquiler.setForeground(new java.awt.Color(16, 43, 80));
@@ -369,6 +778,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnLimpiarAlquiler.setFocusPainted(false);
         btnLimpiarAlquiler.setIconTextGap(8);
         btnLimpiarAlquiler.setPreferredSize(new java.awt.Dimension(125, 35));
+        btnLimpiarAlquiler.addActionListener(this::btnLimpiarAlquilerActionPerformed);
 
         btnRegistrarAlquiler.setBackground(new java.awt.Color(129, 125, 203));
         btnRegistrarAlquiler.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -378,6 +788,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnRegistrarAlquiler.setFocusPainted(false);
         btnRegistrarAlquiler.setIconTextGap(8);
         btnRegistrarAlquiler.setPreferredSize(new java.awt.Dimension(125, 35));
+        btnRegistrarAlquiler.addActionListener(this::btnRegistrarAlquilerActionPerformed);
 
         javax.swing.GroupLayout pnlRegistroAlquileresLayout = new javax.swing.GroupLayout(pnlRegistroAlquileres);
         pnlRegistroAlquileres.setLayout(pnlRegistroAlquileresLayout);
@@ -435,14 +846,14 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblFechaAlquiler)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtFechaAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtFechaAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblFechaDevolucion)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRegistrarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLimpiarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -500,6 +911,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnFinalizarAlquiler.setFocusPainted(false);
         btnFinalizarAlquiler.setIconTextGap(8);
         btnFinalizarAlquiler.setPreferredSize(new java.awt.Dimension(175, 35));
+        btnFinalizarAlquiler.addActionListener(this::btnFinalizarAlquilerActionPerformed);
 
         txtBuscarAlquileres.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         txtBuscarAlquileres.setForeground(new java.awt.Color(16, 43, 80));
@@ -546,7 +958,6 @@ public class FrmAlquileres extends javax.swing.JFrame {
                         .addComponent(lblIconoHistorialAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE))
                     .addGroup(pnlHistorialAlquileresLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblTituloHistorialAlquileres)
                         .addGap(30, 30, 30)))
                 .addGroup(pnlHistorialAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -767,8 +1178,44 @@ public class FrmAlquileres extends javax.swing.JFrame {
 
     private void txtBuscarAlquileresKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarAlquileresKeyReleased
         // TODO add your handling code here:
-        filtrarVehiculos();
+        filtrarAlquileres();
     }//GEN-LAST:event_txtBuscarAlquileresKeyReleased
+
+    private void spnDiasAlquilerStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnDiasAlquilerStateChanged
+        // TODO add your handling code here:
+        actualizarFechas();
+    }//GEN-LAST:event_spnDiasAlquilerStateChanged
+
+    private void cmbVehiculoAlquilerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbVehiculoAlquilerActionPerformed
+        // TODO add your handling code here:
+        actualizarFechas();
+        calcularTotal();
+    }//GEN-LAST:event_cmbVehiculoAlquilerActionPerformed
+
+    private void btnVehiculosAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVehiculosAlquileresActionPerformed
+        // TODO add your handling code here:
+        abrirVehiculos();
+    }//GEN-LAST:event_btnVehiculosAlquileresActionPerformed
+
+    private void btnAlquileresAlquileresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlquileresAlquileresActionPerformed
+        // TODO add your handling code here:
+        abrirAlquileres();
+    }//GEN-LAST:event_btnAlquileresAlquileresActionPerformed
+
+    private void btnRegistrarAlquilerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarAlquilerActionPerformed
+        // TODO add your handling code here:
+        registrarAlquiler();
+    }//GEN-LAST:event_btnRegistrarAlquilerActionPerformed
+
+    private void btnLimpiarAlquilerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarAlquilerActionPerformed
+        // TODO add your handling code here:
+        limpiarCampos();
+    }//GEN-LAST:event_btnLimpiarAlquilerActionPerformed
+
+    private void btnFinalizarAlquilerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizarAlquilerActionPerformed
+        // TODO add your handling code here:
+        finalizarAlquiler();
+    }//GEN-LAST:event_btnFinalizarAlquilerActionPerformed
 
     /**
      * @param args the command line arguments

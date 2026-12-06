@@ -220,6 +220,9 @@
               <Dimension value="[185, 42]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAlquileresActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnSalir">
           <Properties>
@@ -893,6 +896,9 @@
               <Dimension value="[430, 140]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="pnlAccesoAlquileresMouseClicked"/>
+          </Events>
 
           <Layout>
             <DimensionLayout dim="0">

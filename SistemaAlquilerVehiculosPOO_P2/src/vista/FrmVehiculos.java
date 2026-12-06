@@ -420,7 +420,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         this.dispose();
     }
-    
+  
     private void abrirClientes() {
 
         FrmClientes formularioClientes = new FrmClientes(gestor);
@@ -430,7 +430,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         this.dispose();
     }
-    
+
     private void confirmarSalida() {
 
         int opcion = JOptionPane.showConfirmDialog(
@@ -443,6 +443,13 @@ public class FrmVehiculos extends javax.swing.JFrame {
         if (opcion == JOptionPane.YES_OPTION) {
             System.exit(0);
         }
+    }
+
+    private void abrirAlquileres() {
+        FrmAlquileres frm = new FrmAlquileres(gestor);
+        frm.setLocationRelativeTo(null);
+        frm.setVisible(true);
+        dispose();
     }
 
     
@@ -571,6 +578,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         btnAlquileresVehiculos.setIconTextGap(12);
         btnAlquileresVehiculos.setMargin(new java.awt.Insets(2, 15, 2, 2));
         btnAlquileresVehiculos.setPreferredSize(new java.awt.Dimension(185, 42));
+        btnAlquileresVehiculos.addActionListener(this::btnAlquileresVehiculosActionPerformed);
 
         btnSalirVehiculos.setBackground(new java.awt.Color(32, 59, 102));
         btnSalirVehiculos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -1119,6 +1127,11 @@ public class FrmVehiculos extends javax.swing.JFrame {
         // TODO add your handling code here:
         abrirClientes();
     }//GEN-LAST:event_btnClientesVehiculosActionPerformed
+
+    private void btnAlquileresVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlquileresVehiculosActionPerformed
+        // TODO add your handling code here:
+        abrirAlquileres();
+    }//GEN-LAST:event_btnAlquileresVehiculosActionPerformed
 
     /**
      * @param args the command line arguments

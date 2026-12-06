@@ -229,6 +229,9 @@
               <Dimension value="[185, 42]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVehiculosAlquileresActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnAlquileresAlquileres">
           <Properties>
@@ -256,6 +259,9 @@
               <Dimension value="[185, 42]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAlquileresAlquileresActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnSalirAlquileres">
           <Properties>
@@ -502,14 +508,14 @@
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblFechaAlquiler" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="txtFechaAlquiler" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtFechaAlquiler" min="-2" pref="31" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblFechaDevolucion" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="txtFechaDevolucion" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="pnlTotalPagarAlquiler" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtFechaDevolucion" min="-2" pref="31" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
+                      <Component id="pnlTotalPagarAlquiler" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="btnRegistrarAlquiler" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnLimpiarAlquiler" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -609,6 +615,9 @@
                   <Dimension value="[260, 30]"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbVehiculoAlquilerActionPerformed"/>
+              </Events>
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
@@ -636,6 +645,9 @@
                   <Dimension value="[260, 30]"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spnDiasAlquilerStateChanged"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="lblFechaAlquiler">
               <Properties>
@@ -774,6 +786,9 @@
                   <Dimension value="[125, 35]"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnLimpiarAlquilerActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnRegistrarAlquiler">
               <Properties>
@@ -796,6 +811,9 @@
                   <Dimension value="[125, 35]"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegistrarAlquilerActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -850,7 +868,6 @@
                               <EmptySpace pref="18" max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
-                              <EmptySpace max="32767" attributes="0"/>
                               <Component id="lblTituloHistorialAlquileres" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
@@ -951,6 +968,9 @@
                   <Dimension value="[175, 35]"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnFinalizarAlquilerActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="txtBuscarAlquileres">
               <Properties>
