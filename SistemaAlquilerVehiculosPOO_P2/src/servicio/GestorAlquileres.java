@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import modelo.Cliente;
 import modelo.Vehiculo;
 import modelo.Alquiler;
+import modelo.VehiculoEconomico;
+import modelo.VehiculoSUV;
+import modelo.VehiculoPickup;
 
 /**
  *
@@ -25,6 +28,9 @@ public class GestorAlquileres {
         this.clientes = new ArrayList<>();
         this.vehiculos = new ArrayList<>();
         this.alquileres = new ArrayList<>();
+        
+        cargarCatalogoInicial();
+        
     }
 
     // METODO PARA REGISTRAR CLIENTES
@@ -119,6 +125,66 @@ public class GestorAlquileres {
 
         // FINALIZAR EL ALQUILER
         alquiler.finalizarAlquiler();
+    }
+
+    // METODO PARA CARGAR EL CATALOGO INICIAL
+    private void cargarCatalogoInicial() {
+
+        if (vehiculos.isEmpty()) {
+
+            // VEHICULOS ECONOMICOS
+            Vehiculo vehiculo1 = new VehiculoEconomico(
+                    "Toyota Corolla", 30.00, true);
+
+            Vehiculo vehiculo2 = new VehiculoEconomico(
+                    "Honda Civic", 35.00, true);
+
+            Vehiculo vehiculo3 = new VehiculoEconomico(
+                    "Hyundai Elantra", 32.00, true);
+
+            Vehiculo vehiculo4 = new VehiculoEconomico(
+                    "Kia Rio", 28.00, true);
+
+            // VEHICULOS SUV
+            Vehiculo vehiculo5 = new VehiculoSUV(
+                    "Toyota RAV4", 50.00, true);
+
+            Vehiculo vehiculo6 = new VehiculoSUV(
+                    "Ford Explorer", 60.00, true);
+
+            Vehiculo vehiculo7 = new VehiculoSUV(
+                    "Honda CR-V", 52.00, true);
+
+            Vehiculo vehiculo8 = new VehiculoSUV(
+                    "Hyundai Tucson", 48.00, true);
+
+            // VEHICULOS PICKUP
+            Vehiculo vehiculo9 = new VehiculoPickup(
+                    "Toyota Hilux", 55.00, true);
+
+            Vehiculo vehiculo10 = new VehiculoPickup(
+                    "Ford Ranger", 58.00, true);
+
+            Vehiculo vehiculo11 = new VehiculoPickup(
+                    "Nissan Frontier", 53.00, true);
+
+            Vehiculo vehiculo12 = new VehiculoPickup(
+                    "Mitsubishi L200", 50.00, true);
+
+            // REGISTRAR VEHICULOS
+            registrarVehiculo(vehiculo1);
+            registrarVehiculo(vehiculo2);
+            registrarVehiculo(vehiculo3);
+            registrarVehiculo(vehiculo4);
+            registrarVehiculo(vehiculo5);
+            registrarVehiculo(vehiculo6);
+            registrarVehiculo(vehiculo7);
+            registrarVehiculo(vehiculo8);
+            registrarVehiculo(vehiculo9);
+            registrarVehiculo(vehiculo10);
+            registrarVehiculo(vehiculo11);
+            registrarVehiculo(vehiculo12);
+        }
     }
 
 }

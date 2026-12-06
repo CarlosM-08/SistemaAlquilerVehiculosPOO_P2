@@ -13,9 +13,6 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 import javax.swing.RowFilter;
-import modelo.VehiculoEconomico;
-import modelo.VehiculoPickup;
-import modelo.VehiculoSUV;
 
 /**
  *
@@ -43,8 +40,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         cargarVehiculos();
         actualizarFechas();
         cargarAlquileres();
-        actualizarIndicadores();
-        cargarCatalogoInicial();
+        actualizarIndicadores();        
 
         ordenador = new TableRowSorter<>(
                 (DefaultTableModel) tblHistorialAlquileres.getModel());
@@ -404,26 +400,6 @@ public class FrmAlquileres extends javax.swing.JFrame {
         }
     }
     
-    private void cargarCatalogoInicial() {
-
-        if (gestor.obtenerVehiculos().isEmpty()) {
-
-            Vehiculo vehiculo1 = new VehiculoEconomico(
-                    "Toyota Corolla", 30.00, true);
-
-            Vehiculo vehiculo2 = new VehiculoSUV(
-                    "Toyota RAV4", 50.00, true);
-
-            Vehiculo vehiculo3 = new VehiculoPickup(
-                    "Toyota Hilux", 55.00, true);
-
-            gestor.registrarVehiculo(vehiculo1);
-            gestor.registrarVehiculo(vehiculo2);
-            gestor.registrarVehiculo(vehiculo3);
-        }
-    }
-
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -999,7 +975,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlTarjetaActivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTituloActivos)
-                    .addComponent(lblValorActivos))
+                    .addComponent(lblValorActivos, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
         pnlTarjetaActivosLayout.setVerticalGroup(
@@ -1040,7 +1016,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlTarjetaFinalizadosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTituloFinalizados)
-                    .addComponent(lblValorFinalizados))
+                    .addComponent(lblValorFinalizados, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
         pnlTarjetaFinalizadosLayout.setVerticalGroup(
@@ -1184,6 +1160,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
     private void spnDiasAlquilerStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnDiasAlquilerStateChanged
         // TODO add your handling code here:
         actualizarFechas();
+        calcularTotal();
     }//GEN-LAST:event_spnDiasAlquilerStateChanged
 
     private void cmbVehiculoAlquilerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbVehiculoAlquilerActionPerformed

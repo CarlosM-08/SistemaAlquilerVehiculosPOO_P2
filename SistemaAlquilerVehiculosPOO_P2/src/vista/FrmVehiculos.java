@@ -914,11 +914,12 @@ public class FrmVehiculos extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTarjetaTotalVehiculosLayout.createSequentialGroup()
                 .addContainerGap(20, Short.MAX_VALUE)
                 .addGroup(pnlTarjetaTotalVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblValorTotalVehiculos, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlTarjetaTotalVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconoTotalVehiculos)
+                    .addGroup(pnlTarjetaTotalVehiculosLayout.createSequentialGroup()
                         .addComponent(lblTextoTotalVehiculos)
-                        .addComponent(lblIconoTotalVehiculos)))
-                .addGap(22, 22, 22))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblValorTotalVehiculos, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(14, 14, 14))
         );
 
         pnlTarjetaDisponibles.setBackground(new java.awt.Color(234, 227, 250));
@@ -946,7 +947,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(pnlTarjetaDisponiblesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoDisponibles)
-                    .addComponent(lblValorDisponibles))
+                    .addComponent(lblValorDisponibles, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(53, Short.MAX_VALUE))
         );
         pnlTarjetaDisponiblesLayout.setVerticalGroup(
@@ -954,11 +955,12 @@ public class FrmVehiculos extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTarjetaDisponiblesLayout.createSequentialGroup()
                 .addContainerGap(19, Short.MAX_VALUE)
                 .addGroup(pnlTarjetaDisponiblesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblValorDisponibles, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlTarjetaDisponiblesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconoDisponibles)
+                    .addGroup(pnlTarjetaDisponiblesLayout.createSequentialGroup()
                         .addComponent(lblTextoDisponibles)
-                        .addComponent(lblIconoDisponibles)))
-                .addGap(23, 23, 23))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblValorDisponibles, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(15, 15, 15))
         );
 
         pnlTarjetaAlquilados.setBackground(new java.awt.Color(252, 232, 221));
@@ -994,11 +996,12 @@ public class FrmVehiculos extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTarjetaAlquiladosLayout.createSequentialGroup()
                 .addContainerGap(20, Short.MAX_VALUE)
                 .addGroup(pnlTarjetaAlquiladosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblValorAlquilados, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlTarjetaAlquiladosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconoAlquilados)
+                    .addGroup(pnlTarjetaAlquiladosLayout.createSequentialGroup()
                         .addComponent(lblTextoAlquilados)
-                        .addComponent(lblIconoAlquilados)))
-                .addGap(22, 22, 22))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblValorAlquilados, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(14, 14, 14))
         );
 
         pnlTarjetaTarifaPromedio.setBackground(new java.awt.Color(255, 243, 214));
