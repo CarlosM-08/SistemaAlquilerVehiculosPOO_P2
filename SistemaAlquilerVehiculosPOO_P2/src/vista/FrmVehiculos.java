@@ -485,7 +485,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         lblIconoResumenDisponibilidad = new javax.swing.JLabel();
         lblTituloResumenDisponibilidad = new javax.swing.JLabel();
         lblDetalleResumenDisponibilidad = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        lblIconoBuscarVehiculos = new javax.swing.JLabel();
         pnlTarjetaTotalVehiculos = new javax.swing.JPanel();
         lblIconoTotalVehiculos = new javax.swing.JLabel();
         lblTextoTotalVehiculos = new javax.swing.JLabel();
@@ -813,8 +813,8 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        jLabel3.setForeground(new java.awt.Color(68, 83, 107));
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/32px/buscar.png"))); // NOI18N
+        lblIconoBuscarVehiculos.setForeground(new java.awt.Color(68, 83, 107));
+        lblIconoBuscarVehiculos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/32px/buscar.png"))); // NOI18N
 
         javax.swing.GroupLayout pnlCatalogoVehiculosLayout = new javax.swing.GroupLayout(pnlCatalogoVehiculos);
         pnlCatalogoVehiculos.setLayout(pnlCatalogoVehiculosLayout);
@@ -826,7 +826,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                     .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
                         .addComponent(txtBuscarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, 427, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel3))
+                        .addComponent(lblIconoBuscarVehiculos))
                     .addGroup(pnlCatalogoVehiculosLayout.createSequentialGroup()
                         .addComponent(lblIconoTituloCatalogo)
                         .addGap(18, 18, 18)
@@ -868,7 +868,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                                     .addComponent(btnNuevoVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(btnEditarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(btnActualizarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                    .addComponent(jLabel3))
+                    .addComponent(lblIconoBuscarVehiculos))
                 .addGap(104, 104, 104))
         );
 
@@ -1154,9 +1154,9 @@ public class FrmVehiculos extends javax.swing.JFrame {
     private javax.swing.JButton btnNuevoVehiculo;
     private javax.swing.JButton btnSalirVehiculos;
     private javax.swing.JButton btnVehiculosVehiculos;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel lblDetalleResumenDisponibilidad;
     private javax.swing.JLabel lblIconoAlquilados;
+    private javax.swing.JLabel lblIconoBuscarVehiculos;
     private javax.swing.JLabel lblIconoDisponibles;
     private javax.swing.JLabel lblIconoEncabezadoVehiculos;
     private javax.swing.JLabel lblIconoResumenDisponibilidad;
