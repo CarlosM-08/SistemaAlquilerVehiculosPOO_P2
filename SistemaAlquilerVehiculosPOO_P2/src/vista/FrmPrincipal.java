@@ -5,10 +5,6 @@
 package vista;
 import servicio.GestorAlquileres;
 import modelo.Alquiler;
-import modelo.Vehiculo;
-import modelo.VehiculoEconomico;
-import modelo.VehiculoSUV;
-import modelo.VehiculoPickup;
 
 /**
  *

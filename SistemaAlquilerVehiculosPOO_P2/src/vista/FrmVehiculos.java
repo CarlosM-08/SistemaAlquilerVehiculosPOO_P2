@@ -14,7 +14,12 @@ import modelo.VehiculoSUV;
 import modelo.VehiculoPickup;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
-import javax.swing.JComboBox;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import java.awt.CardLayout;
+import java.awt.GridLayout;
 
 /**
  *
@@ -237,80 +242,152 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
     private void registrarVehiculo() {
 
+        // CAMPOS GENERALES
         JTextField txtModelo = new JTextField();
         JTextField txtTarifa = new JTextField();
 
-        JComboBox<String> cmbCategoria = new JComboBox<>(
-                new String[]{"Economico", "SUV", "Pickup"});
+        // SELECCION DE CATEGORIA
+        JRadioButton rbEconomico = new JRadioButton("Económico", true);
+        JRadioButton rbSUV = new JRadioButton("SUV");
+        JRadioButton rbPickup = new JRadioButton("Pickup");
+
+        ButtonGroup grupoCategorias = new ButtonGroup();
+        grupoCategorias.add(rbEconomico);
+        grupoCategorias.add(rbSUV);
+        grupoCategorias.add(rbPickup);
+
+        JPanel pnlCategorias = new JPanel();
+        pnlCategorias.add(rbEconomico);
+        pnlCategorias.add(rbSUV);
+        pnlCategorias.add(rbPickup);
+
+        // CAMPOS ESPECIFICOS
+        JTextField txtConsumo = new JTextField();
+        JTextField txtPasajeros = new JTextField();
+        JTextField txtCapacidadCarga = new JTextField();
+
+        JPanel pnlEconomico = new JPanel(new GridLayout(2, 1));
+        pnlEconomico.add(new JLabel("Consumo de combustible (L/100 km):"));
+        pnlEconomico.add(txtConsumo);
+
+        JPanel pnlSUV = new JPanel(new GridLayout(2, 1));
+        pnlSUV.add(new JLabel("Cantidad de pasajeros:"));
+        pnlSUV.add(txtPasajeros);
+
+        JPanel pnlPickup = new JPanel(new GridLayout(2, 1));
+        pnlPickup.add(new JLabel("Capacidad de carga (kg):"));
+        pnlPickup.add(txtCapacidadCarga);
+
+        // DISTRIBUCION DINAMICA DE CAMPOS
+        CardLayout distribucion = new CardLayout();
+        JPanel pnlCaracteristicas = new JPanel(distribucion);
+
+        pnlCaracteristicas.add(pnlEconomico, "Economico");
+        pnlCaracteristicas.add(pnlSUV, "SUV");
+        pnlCaracteristicas.add(pnlPickup, "Pickup");
+
+        // ESTADO INICIAL
+        txtConsumo.setEnabled(true);
+        txtPasajeros.setEnabled(false);
+        txtCapacidadCarga.setEnabled(false);
+
+        // EVENTOS DE SELECCION
+        rbEconomico.addActionListener(e -> {
+            distribucion.show(pnlCaracteristicas, "Economico");
+
+            txtConsumo.setEnabled(true);
+            txtPasajeros.setEnabled(false);
+            txtCapacidadCarga.setEnabled(false);
+        });
+
+        rbSUV.addActionListener(e -> {
+            distribucion.show(pnlCaracteristicas, "SUV");
+
+            txtConsumo.setEnabled(false);
+            txtPasajeros.setEnabled(true);
+            txtCapacidadCarga.setEnabled(false);
+        });
+
+        rbPickup.addActionListener(e -> {
+            distribucion.show(pnlCaracteristicas, "Pickup");
+
+            txtConsumo.setEnabled(false);
+            txtPasajeros.setEnabled(false);
+            txtCapacidadCarga.setEnabled(true);
+        });
 
         Object[] campos = {
-            "Modelo del vehiculo:", txtModelo,
-            "Categoria:", cmbCategoria,
-            "Tarifa por dia ($):", txtTarifa
+            "Modelo del vehículo:", txtModelo,
+            "Categoría:", pnlCategorias,
+            "Tarifa por día ($):", txtTarifa,
+            pnlCaracteristicas
         };
 
         int opcion = JOptionPane.showConfirmDialog(
                 this,
                 campos,
-                "Registrar nuevo vehiculo",
+                "Registrar nuevo vehículo",
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
 
         if (opcion == JOptionPane.OK_OPTION) {
 
             try {
-
                 String modelo = txtModelo.getText().trim();
-                String categoria = cmbCategoria.getSelectedItem().toString();
-
-                if (modelo.isEmpty() || txtTarifa.getText().trim().isEmpty()) {
-                    throw new IllegalArgumentException(
-                            "Debe completar todos los campos.");
-                }
 
                 double tarifa = Double.parseDouble(
                         txtTarifa.getText().trim());
 
-                if (!Double.isFinite(tarifa)) {
-                    throw new IllegalArgumentException(
-                            "Debe ingresar una tarifa valida.");
-                }
-
                 Vehiculo vehiculo;
 
-                switch (categoria) {
+                // CREAR INSTANCIA SEGUN LA CATEGORIA
+                if (rbEconomico.isSelected()) {
 
-                    case "Economico":
-                        vehiculo = new VehiculoEconomico(modelo, tarifa, true);
-                        break;
+                    double consumo = Double.parseDouble(
+                            txtConsumo.getText().trim());
 
-                    case "SUV":
-                        vehiculo = new VehiculoSUV(modelo, tarifa, true);
-                        break;
+                    vehiculo = new VehiculoEconomico(
+                            modelo, tarifa, true, consumo);
 
-                    default:
-                        vehiculo = new VehiculoPickup(modelo, tarifa, true);
-                        break;
+                } else if (rbSUV.isSelected()) {
+
+                    int pasajeros = Integer.parseInt(
+                            txtPasajeros.getText().trim());
+
+                    vehiculo = new VehiculoSUV(
+                            modelo, tarifa, true, pasajeros);
+
+                } else {
+
+                    double capacidadCarga = Double.parseDouble(
+                            txtCapacidadCarga.getText().trim());
+
+                    vehiculo = new VehiculoPickup(
+                            modelo, tarifa, true, capacidadCarga);
                 }
 
+                // REGISTRAR VEHICULO
                 gestor.registrarVehiculo(vehiculo);
 
                 cargarVehiculos();
                 actualizarIndicadores();
 
-                JOptionPane.showMessageDialog(this,
-                        "Vehiculo registrado correctamente.");
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Vehículo registrado correctamente.");
 
             } catch (NumberFormatException e) {
 
-                JOptionPane.showMessageDialog(this,
-                        "Debe ingresar una tarifa numerica.",
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Debe ingresar valores numéricos válidos.",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
 
             } catch (IllegalArgumentException e) {
 
-                JOptionPane.showMessageDialog(this,
+                JOptionPane.showMessageDialog(
+                        this,
                         e.getMessage(),
                         "Error",
                         JOptionPane.ERROR_MESSAGE);

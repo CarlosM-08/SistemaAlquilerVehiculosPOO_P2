@@ -187,8 +187,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
 
             gestor.registrarAlquiler(cliente, vehiculo, dias);
 
-            cargarVehiculos();
-            calcularTotal();
+            cargarVehiculos();            
             cargarAlquileres();
             actualizarIndicadores();
             limpiarCampos();
@@ -827,7 +826,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 .addComponent(lblFechaDevolucion)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
                 .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -860,7 +859,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, false
@@ -930,12 +929,11 @@ public class FrmAlquileres extends javax.swing.JFrame {
             .addGroup(pnlHistorialAlquileresLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(pnlHistorialAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblIconoHistorialAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlHistorialAlquileresLayout.createSequentialGroup()
-                        .addComponent(lblIconoHistorialAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE))
-                    .addGroup(pnlHistorialAlquileresLayout.createSequentialGroup()
-                        .addComponent(lblTituloHistorialAlquileres)
-                        .addGap(30, 30, 30)))
+                        .addGap(10, 10, 10)
+                        .addComponent(lblTituloHistorialAlquileres)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlHistorialAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlHistorialAlquileresLayout.createSequentialGroup()
                         .addComponent(txtBuscarAlquileres, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)

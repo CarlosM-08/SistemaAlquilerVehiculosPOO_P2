@@ -28,9 +28,9 @@ public class GestorAlquileres {
         this.clientes = new ArrayList<>();
         this.vehiculos = new ArrayList<>();
         this.alquileres = new ArrayList<>();
-        
+
         cargarCatalogoInicial();
-        
+
     }
 
     // METODO PARA REGISTRAR CLIENTES
@@ -134,42 +134,42 @@ public class GestorAlquileres {
 
             // VEHICULOS ECONOMICOS
             Vehiculo vehiculo1 = new VehiculoEconomico(
-                    "Toyota Corolla", 30.00, true);
+                    "Toyota Corolla", 30.00, true, 6.5);
 
             Vehiculo vehiculo2 = new VehiculoEconomico(
-                    "Honda Civic", 35.00, true);
+                    "Honda Civic", 35.00, true, 7.0);
 
             Vehiculo vehiculo3 = new VehiculoEconomico(
-                    "Hyundai Elantra", 32.00, true);
+                    "Hyundai Elantra", 32.00, true, 6.8);
 
             Vehiculo vehiculo4 = new VehiculoEconomico(
-                    "Kia Rio", 28.00, true);
+                    "Kia Rio", 28.00, true, 6.1);
 
             // VEHICULOS SUV
             Vehiculo vehiculo5 = new VehiculoSUV(
-                    "Toyota RAV4", 50.00, true);
+                    "Toyota RAV4", 50.00, true, 5);
 
             Vehiculo vehiculo6 = new VehiculoSUV(
-                    "Ford Explorer", 60.00, true);
+                    "Ford Explorer", 60.00, true, 7);
 
             Vehiculo vehiculo7 = new VehiculoSUV(
-                    "Honda CR-V", 52.00, true);
+                    "Honda CR-V", 52.00, true, 5);
 
             Vehiculo vehiculo8 = new VehiculoSUV(
-                    "Hyundai Tucson", 48.00, true);
+                    "Hyundai Tucson", 48.00, true, 5);
 
             // VEHICULOS PICKUP
             Vehiculo vehiculo9 = new VehiculoPickup(
-                    "Toyota Hilux", 55.00, true);
+                    "Toyota Hilux", 55.00, true, 1000);
 
             Vehiculo vehiculo10 = new VehiculoPickup(
-                    "Ford Ranger", 58.00, true);
+                    "Ford Ranger", 58.00, true, 1050);
 
             Vehiculo vehiculo11 = new VehiculoPickup(
-                    "Nissan Frontier", 53.00, true);
+                    "Nissan Frontier", 53.00, true, 900);
 
             Vehiculo vehiculo12 = new VehiculoPickup(
-                    "Mitsubishi L200", 50.00, true);
+                    "Mitsubishi L200", 50.00, true, 1000);
 
             // REGISTRAR VEHICULOS
             registrarVehiculo(vehiculo1);

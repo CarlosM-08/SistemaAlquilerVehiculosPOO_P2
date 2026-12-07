@@ -17,12 +17,12 @@ public class Cliente {
     private String licencia;
     
     //CONSTRUTOR
-    public Cliente (String nombre, int edad, String identidad, String licencia){
-    this.nombre = nombre;
-    setEdad (edad);
-    this.identidad = identidad;
-    this.licencia = licencia;    
-    }//FIn de constructor
+    public Cliente(String nombre, int edad, String identidad, String licencia) {
+        setNombre(nombre);
+        setEdad(edad);
+        setIdentidad(identidad);
+        setLicencia(licencia);
+    }//Fin de constructor
     
     //GETTER Y SETTER
 
@@ -31,7 +31,12 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El nombre del cliente no puede estar vacío.");
+        }
+
+        this.nombre = nombre.trim();
     }
  
 
@@ -54,7 +59,12 @@ public class Cliente {
     }
 
     public void setIdentidad(String identidad) {
-        this.identidad = identidad;
+        if (identidad == null || identidad.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La identidad del cliente no puede estar vacía.");
+        }
+
+        this.identidad = identidad.trim();
     }
 
     public String getLicencia() {
@@ -62,7 +72,12 @@ public class Cliente {
     }
 
     public void setLicencia(String licencia) {
-        this.licencia = licencia;
+        if (licencia == null || licencia.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La licencia del cliente no puede estar vacía.");
+        }
+
+        this.licencia = licencia.trim();
     }
     
     

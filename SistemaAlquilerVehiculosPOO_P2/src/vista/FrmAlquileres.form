@@ -513,7 +513,7 @@
                       <Component id="lblFechaDevolucion" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtFechaDevolucion" min="-2" pref="31" max="-2" attributes="0"/>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace pref="17" max="32767" attributes="0"/>
                       <Component id="pnlTotalPagarAlquiler" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
@@ -863,15 +863,13 @@
                   <Group type="102" attributes="0">
                       <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="lblIconoHistorialAlquileres" min="-2" pref="48" max="-2" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="lblIconoHistorialAlquileres" min="-2" pref="48" max="-2" attributes="0"/>
-                              <EmptySpace pref="18" max="32767" attributes="0"/>
-                          </Group>
-                          <Group type="102" attributes="0">
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                               <Component id="lblTituloHistorialAlquileres" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                           </Group>
                       </Group>
+                      <EmptySpace max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <Component id="txtBuscarAlquileres" min="-2" max="-2" attributes="0"/>
@@ -934,7 +932,7 @@
                         <Column editable="false" title="D&#xed;as" type="java.lang.Integer"/>
                         <Column editable="false" title="Alquiler" type="java.lang.String"/>
                         <Column editable="false" title="Devoluci&#xf3;n" type="java.lang.String"/>
-                        <Column editable="false" title="Total" type="java.lang.String"/>
+                        <Column editable="false" title="Total" type="java.lang.Double"/>
                         <Column editable="false" title="Estado" type="java.lang.String"/>
                       </Table>
                     </Property>

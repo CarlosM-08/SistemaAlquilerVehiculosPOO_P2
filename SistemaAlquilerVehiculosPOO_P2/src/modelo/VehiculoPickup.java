@@ -8,11 +8,31 @@ package modelo;
  *
  * @author cmu08_12mttuz
  */
-public class VehiculoPickup extends Vehiculo{
-    
-    //CONSTRUCTOR
-    public VehiculoPickup(String modelo, double tarifaDiaria, boolean disponible) {
+public class VehiculoPickup extends Vehiculo {
+
+    // ATRIBUTOS
+    private double capacidadCarga;
+
+    // CONSTRUCTOR
+    public VehiculoPickup(String modelo, double tarifaDiaria,
+            boolean disponible, double capacidadCarga) {
+
         super(modelo, tarifaDiaria, disponible);
+        setCapacidadCarga(capacidadCarga);
+    }
+
+    // GETTER Y SETTER
+    public double getCapacidadCarga() {
+        return capacidadCarga;
+    }
+
+    public void setCapacidadCarga(double capacidadCarga) {
+        if (!Double.isFinite(capacidadCarga) || capacidadCarga <= 0) {
+            throw new IllegalArgumentException(
+                    "La capacidad de carga debe ser mayor que cero.");
+        }
+
+        this.capacidadCarga = capacidadCarga;
     }
 
     //METODO SOBREESCRITO

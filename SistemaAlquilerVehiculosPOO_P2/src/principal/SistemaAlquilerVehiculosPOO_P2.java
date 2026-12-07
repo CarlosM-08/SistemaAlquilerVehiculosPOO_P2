@@ -8,9 +8,6 @@ package principal;
 
 import modelo.Cliente;
 import modelo.Vehiculo;
-import modelo.VehiculoEconomico;
-import modelo.VehiculoSUV;
-import modelo.VehiculoPickup;
 import modelo.Alquiler;
 import servicio.GestorAlquileres;
 
@@ -29,13 +26,10 @@ public class SistemaAlquilerVehiculosPOO_P2 {
         // ==========================================
         // PRUEBA 1: REGISTRAR VEHICULOS
         // ==========================================
-        Vehiculo vehiculo1 = new VehiculoEconomico("Toyota Corolla", 30.00, true);
-        Vehiculo vehiculo2 = new VehiculoSUV("Toyota RAV4", 50.00, true);
-        Vehiculo vehiculo3 = new VehiculoPickup("Toyota Hilux", 55.00, true);
-
-        gestor.registrarVehiculo(vehiculo1);
-        gestor.registrarVehiculo(vehiculo2);
-        gestor.registrarVehiculo(vehiculo3);
+        // OBTENER VEHICULOS DEL CATALOGO INICIAL
+        Vehiculo vehiculo1 = gestor.obtenerVehiculos().get(0);
+        Vehiculo vehiculo2 = gestor.obtenerVehiculos().get(4);
+        Vehiculo vehiculo3 = gestor.obtenerVehiculos().get(8);
 
         System.out.println("\n===== PRUEBA 1: CATALOGO DE VEHICULOS =====");
 

@@ -16,12 +16,12 @@ public abstract class Vehiculo {
     private boolean disponible;
     
     //CONSTRUTOR
-    public Vehiculo(String modelo, double tarifaDiaria, boolean disponible){
-    this.modelo = modelo;    
-    setTarifaDiaria(tarifaDiaria);
-    this.disponible = disponible;
+    public Vehiculo(String modelo, double tarifaDiaria, boolean disponible) {
+        setModelo(modelo);
+        setTarifaDiaria(tarifaDiaria);
+        this.disponible = disponible;
     }//Fin de construtor
-    
+
     //GETTER Y SETTER
 
     public String getModelo() {
@@ -29,7 +29,12 @@ public abstract class Vehiculo {
     }
 
     public void setModelo(String modelo) {
-        this.modelo = modelo;
+        if (modelo == null || modelo.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El modelo del vehículo no puede estar vacío.");
+        }
+
+        this.modelo = modelo.trim();
     }
     
     public double getTarifaDiaria() {
@@ -37,11 +42,12 @@ public abstract class Vehiculo {
     }
 
     public void setTarifaDiaria(double tarifaDiaria) {
-        if (tarifaDiaria > 0) {
-            this.tarifaDiaria = tarifaDiaria;
-        } else {
-            throw new IllegalArgumentException("La tarifa diaria debe ser mayor que cero.");
-        }//Fin if/else
+        if (!Double.isFinite(tarifaDiaria) || tarifaDiaria <= 0) {
+            throw new IllegalArgumentException(
+                    "La tarifa diaria debe ser un número válido mayor que cero.");
+        }
+
+        this.tarifaDiaria = tarifaDiaria;
     }
 
     public boolean isDisponible() {
