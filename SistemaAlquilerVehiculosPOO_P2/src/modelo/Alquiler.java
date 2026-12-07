@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
+import interfaces.IExportable;
 
 import java.time.LocalDate;
 
@@ -11,7 +12,7 @@ import java.time.LocalDate;
  * @author cmu08_12mttuz
  */
 
-public class Alquiler {
+public class Alquiler implements IExportable{
 
     // ATRIBUTOS
     private Cliente cliente;
@@ -27,17 +28,20 @@ public class Alquiler {
 
         // VALIDAR CLIENTE Y VEHICULO
         if (cliente == null || vehiculo == null) {
-            throw new IllegalArgumentException("Debe proporcionar un cliente y un vehiculo validos.");
+            throw new IllegalArgumentException(
+                    "Debe proporcionar un cliente y un vehículo válidos.");
         }
-        
-        // VALIDAR DIAS SEA MAYOR QUE CERO
+
+        // VALIDAR DIAS
         if (dias <= 0) {
-            throw new IllegalArgumentException("La cantidad de días debe ser mayor que cero.");
+            throw new IllegalArgumentException(
+                    "La cantidad de días debe ser mayor que cero.");
         }
-        
-        // VALIDAR QUE EL VEHICULO NO ESTE ALQUILADO
+
+        // VALIDAR DISPONIBILIDAD
         if (!vehiculo.isDisponible()) {
-            throw new IllegalArgumentException("El vehículo seleccionado no está disponible.");
+            throw new IllegalArgumentException(
+                    "El vehículo seleccionado no está disponible.");
         }
 
         // ASIGNAR DATOS DEL ALQUILER
@@ -50,7 +54,7 @@ public class Alquiler {
         this.fechaDevolucion = fechaAlquiler.plusDays(dias);
 
         // CALCULAR TOTAL DEL ALQUILER
-        this.total = vehiculo.getTarifaDiaria() * dias;
+        this.total = vehiculo.calcularCosto(dias);
 
         // ACTUALIZAR ESTADOS
         this.activo = true;
@@ -93,8 +97,21 @@ public class Alquiler {
             this.activo = false;
             vehiculo.setDisponible(true);
         }
+    }  
+    
+    //EXPORTAR ALQUILERES
+    @Override
+    public String exportarCSV() {
 
-    }    
+        return IExportable.escaparCSV(getCliente().getNombre()) + ","
+                + IExportable.escaparCSV(getCliente().getIdentidad()) + ","
+                + IExportable.escaparCSV(getVehiculo().getModelo()) + ","
+                + getDias() + ","
+                + getFechaAlquiler() + ","
+                + getFechaDevolucion() + ","
+                + getTotal() + ","
+                + (isActivo() ? "Activo" : "Finalizado");
+    }
 
 }
 

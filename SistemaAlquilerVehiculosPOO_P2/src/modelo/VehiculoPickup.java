@@ -40,4 +40,9 @@ public class VehiculoPickup extends Vehiculo {
     public String getCategoria() {
         return "Pickup";
     }
+
+    @Override
+    public String getCaracteristica() {
+        return String.format("%.2f kg", getCapacidadCarga());
+    }
 }

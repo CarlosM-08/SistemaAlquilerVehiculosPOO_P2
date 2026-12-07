@@ -80,7 +80,14 @@ public class GestorAlquileres {
 
         // VALIDAR QUE EL VEHICULO EXISTA
         if (vehiculo == null) {
-            throw new IllegalArgumentException("Debe proporcionar un vehiculo valido.");
+            throw new IllegalArgumentException(
+                    "Debe proporcionar un vehículo válido.");
+        }
+
+        // VALIDAR QUE EL VEHICULO NO ESTE REGISTRADO
+        if (vehiculos.contains(vehiculo)) {
+            throw new IllegalArgumentException(
+                    "El vehículo ya se encuentra registrado.");
         }
 
         // AGREGAR VEHICULO A LA LISTA
@@ -94,6 +101,26 @@ public class GestorAlquileres {
 
     // METODO PARA REGISTRAR ALQUILERES
     public Alquiler registrarAlquiler(Cliente cliente, Vehiculo vehiculo, int dias) {
+
+        // VALIDAR QUE EL CLIENTE ESTE REGISTRADO
+        if (cliente == null || !clientes.contains(cliente)) {
+            throw new IllegalArgumentException(
+                    "El cliente no se encuentra registrado.");
+        }
+
+        // VALIDAR QUE EL VEHICULO ESTE REGISTRADO
+        if (vehiculo == null || !vehiculos.contains(vehiculo)) {
+            throw new IllegalArgumentException(
+                    "El vehículo no se encuentra registrado.");
+        }
+
+        // VALIDAR QUE EL VEHICULO NO TENGA UN ALQUILER ACTIVO
+        for (Alquiler alquiler : alquileres) {
+            if (alquiler.getVehiculo() == vehiculo && alquiler.isActivo()) {
+                throw new IllegalArgumentException(
+                        "El vehículo ya tiene un alquiler activo.");
+            }
+        }
 
         // CREAR UN NUEVO ALQUILER
         Alquiler nuevoAlquiler = new Alquiler(cliente, vehiculo, dias);
@@ -115,12 +142,20 @@ public class GestorAlquileres {
 
         // VALIDAR QUE EL ALQUILER EXISTA
         if (alquiler == null) {
-            throw new IllegalArgumentException("Debe proporcionar un alquiler valido.");
+            throw new IllegalArgumentException(
+                    "Debe proporcionar un alquiler válido.");
         }
 
         // VALIDAR QUE EL ALQUILER ESTE REGISTRADO
         if (!alquileres.contains(alquiler)) {
-            throw new IllegalArgumentException("El alquiler no se encuentra registrado.");
+            throw new IllegalArgumentException(
+                    "El alquiler no se encuentra registrado.");
+        }
+
+        // VALIDAR QUE EL ALQUILER ESTE ACTIVO
+        if (!alquiler.isActivo()) {
+            throw new IllegalArgumentException(
+                    "El alquiler ya ha sido finalizado.");
         }
 
         // FINALIZAR EL ALQUILER

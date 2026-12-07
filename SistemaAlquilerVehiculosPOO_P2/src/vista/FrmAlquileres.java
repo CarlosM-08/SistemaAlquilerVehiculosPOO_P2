@@ -105,6 +105,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     private void calcularTotal() {
+
         Vehiculo vehiculo = obtenerVehiculoSeleccionado();
 
         if (vehiculo == null) {
@@ -113,9 +114,17 @@ public class FrmAlquileres extends javax.swing.JFrame {
         }
 
         int dias = (int) spnDiasAlquiler.getValue();
-        double total = vehiculo.getTarifaDiaria() * dias;
 
-        lblValorTotalPagar.setText(String.format("$%.2f", total));
+        try {
+            double total = vehiculo.calcularCosto(dias);
+
+            lblValorTotalPagar.setText(
+                    String.format("$%.2f", total));
+
+        } catch (IllegalArgumentException e) {
+
+            lblValorTotalPagar.setText("Importe inválido");
+        }
     }
 
     private void regresarInicio() {

@@ -3,12 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
+import interfaces.IExportable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
-public class Cliente {
+public class Cliente implements IExportable {
     
     //ATRIBUTOS
     private String nombre;
@@ -79,6 +80,15 @@ public class Cliente {
 
         this.licencia = licencia.trim();
     }
-    
-    
+
+    // METODO PARA EXPORTAR CLIENTES
+    @Override
+    public String exportarCSV() {
+
+        return IExportable.escaparCSV(getNombre()) + ","
+                + getEdad() + ","
+                + IExportable.escaparCSV(getIdentidad()) + ","
+                + IExportable.escaparCSV(getLicencia());
+    }
+
 }

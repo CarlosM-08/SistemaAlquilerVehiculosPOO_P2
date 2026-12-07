@@ -53,8 +53,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                     int row, int column) {
 
                 super.getTableCellRendererComponent(
-                        table, value, isSelected, hasFocus,
-                        row, column);
+                        table, value, isSelected, hasFocus, row, column);
 
                 setBackground(new java.awt.Color(224, 221, 246));
                 setForeground(new java.awt.Color(16, 43, 80));
@@ -71,16 +70,19 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         // CONFIGURAR ANCHO DE LAS COLUMNAS
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(0).setPreferredWidth(320);
+                .getColumn(0).setPreferredWidth(250);
 
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(1).setPreferredWidth(190);
+                .getColumn(1).setPreferredWidth(125);
 
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(2).setPreferredWidth(190);
+                .getColumn(2).setPreferredWidth(180);
 
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(3).setPreferredWidth(190);
+                .getColumn(3).setPreferredWidth(145);
+
+        tblVehiculosRegistrados.getColumnModel()
+                .getColumn(4).setPreferredWidth(150);
 
         // CONFIGURAR ALINEACION DE LAS COLUMNAS
         javax.swing.table.DefaultTableCellRenderer centrado
@@ -91,6 +93,9 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         tblVehiculosRegistrados.getColumnModel()
                 .getColumn(1).setCellRenderer(centrado);
+
+        tblVehiculosRegistrados.getColumnModel()
+                .getColumn(2).setCellRenderer(centrado);
 
         // CONFIGURAR FORMATO MONETARIO
         javax.swing.table.DefaultTableCellRenderer formatoMoneda
@@ -112,7 +117,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                 javax.swing.SwingConstants.CENTER);
 
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(2).setCellRenderer(formatoMoneda);
+                .getColumn(3).setCellRenderer(formatoMoneda);
 
         // CONFIGURAR COLORES DE LOS ESTADOS
         javax.swing.table.DefaultTableCellRenderer estado
@@ -125,8 +130,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                     int row, int column) {
 
                 super.getTableCellRendererComponent(
-                        table, value, isSelected, hasFocus,
-                        row, column);
+                        table, value, isSelected, hasFocus, row, column);
 
                 setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
                 setOpaque(true);
@@ -152,7 +156,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         };
 
         tblVehiculosRegistrados.getColumnModel()
-                .getColumn(3).setCellRenderer(estado);
+                .getColumn(4).setCellRenderer(estado);
 
         // CARGAR CATALOGO DE VEHICULOS
         cargarVehiculos();
@@ -164,7 +168,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         tblVehiculosRegistrados.setRowSorter(ordenador);
 
-    }//Fin Construtor
+    }//Fin Constructor
 
     // METODOS AGREGADOS
     private void cargarVehiculos() {
@@ -182,6 +186,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
             modeloTabla.addRow(new Object[]{
                 vehiculo.getModelo(),
                 vehiculo.getCategoria(),
+                vehiculo.getCaracteristica(),
                 vehiculo.getTarifaDiaria(),
                 estado
             });
@@ -397,84 +402,163 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
     private void editarVehiculo() {
 
+        // VALIDAR SELECCION
         int filaSeleccionada = tblVehiculosRegistrados.getSelectedRow();
 
         if (filaSeleccionada == -1) {
-            JOptionPane.showMessageDialog(this,
-                    "Debe seleccionar un vehiculo.",
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Debe seleccionar un vehículo.",
                     "Advertencia",
                     JOptionPane.WARNING_MESSAGE);
             return;
         }
 
+        // OBTENER VEHICULO SELECCIONADO
         int filaModelo = tblVehiculosRegistrados
                 .convertRowIndexToModel(filaSeleccionada);
 
         Vehiculo vehiculo = gestor.obtenerVehiculos().get(filaModelo);
 
+        // CAMPOS GENERALES
         JTextField txtModelo = new JTextField(vehiculo.getModelo());
 
         JTextField txtTarifa = new JTextField(
                 String.valueOf(vehiculo.getTarifaDiaria()));
 
+        // CAMPO ESPECIFICO DE LA SUBCLASE
+        JTextField txtCaracteristica = new JTextField();
+        String etiquetaCaracteristica;
+
+        if (vehiculo instanceof VehiculoEconomico) {
+
+            VehiculoEconomico economico = (VehiculoEconomico) vehiculo;
+
+            etiquetaCaracteristica = "Consumo de combustible (L/100 km):";
+
+            txtCaracteristica.setText(
+                    String.valueOf(economico.getConsumoCombustible()));
+
+        } else if (vehiculo instanceof VehiculoSUV) {
+
+            VehiculoSUV suv = (VehiculoSUV) vehiculo;
+
+            etiquetaCaracteristica = "Cantidad de pasajeros:";
+
+            txtCaracteristica.setText(
+                    String.valueOf(suv.getCantidadPasajeros()));
+
+        } else if (vehiculo instanceof VehiculoPickup) {
+
+            VehiculoPickup pickup = (VehiculoPickup) vehiculo;
+
+            etiquetaCaracteristica = "Capacidad de carga (kg):";
+
+            txtCaracteristica.setText(
+                    String.valueOf(pickup.getCapacidadCarga()));
+
+        } else {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Categoría de vehículo no reconocida.");
+            return;
+        }
+
+        // MOSTRAR CAMPOS PARA EDICION
         Object[] campos = {
-            "Modelo del vehiculo:", txtModelo,
-            "Categoria: " + vehiculo.getCategoria(),
-            "Tarifa por dia ($):", txtTarifa
+            "Modelo del vehículo:", txtModelo,
+            "Categoría: " + vehiculo.getCategoria(),
+            "Tarifa por día ($):", txtTarifa,
+            etiquetaCaracteristica, txtCaracteristica
         };
 
         int opcion = JOptionPane.showConfirmDialog(
                 this,
                 campos,
-                "Editar vehiculo",
+                "Editar vehículo",
                 JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE);
 
         if (opcion == JOptionPane.OK_OPTION) {
 
             try {
-
                 String modelo = txtModelo.getText().trim();
-
-                if (modelo.isEmpty() || txtTarifa.getText().trim().isEmpty()) {
-                    throw new IllegalArgumentException(
-                            "Debe completar todos los campos.");
-                }
 
                 double tarifa = Double.parseDouble(
                         txtTarifa.getText().trim());
 
-                if (!Double.isFinite(tarifa)) {
+                // VALIDAR DATOS GENERALES ANTES DE MODIFICAR
+                if (modelo.isEmpty()) {
                     throw new IllegalArgumentException(
-                            "Debe ingresar una tarifa valida.");
+                            "El modelo del vehículo no puede estar vacío.");
                 }
 
-                vehiculo.setTarifaDiaria(tarifa);
-                vehiculo.setModelo(modelo);
+                if (!Double.isFinite(tarifa) || tarifa <= 0) {
+                    throw new IllegalArgumentException(
+                            "La tarifa debe ser mayor que cero.");
+                }
 
+                // ACTUALIZAR ATRIBUTO ESPECIFICO
+                if (vehiculo instanceof VehiculoEconomico) {
+
+                    VehiculoEconomico economico
+                            = (VehiculoEconomico) vehiculo;
+
+                    double consumo = Double.parseDouble(
+                            txtCaracteristica.getText().trim());
+
+                    economico.setConsumoCombustible(consumo);
+
+                } else if (vehiculo instanceof VehiculoSUV) {
+
+                    VehiculoSUV suv = (VehiculoSUV) vehiculo;
+
+                    int pasajeros = Integer.parseInt(
+                            txtCaracteristica.getText().trim());
+
+                    suv.setCantidadPasajeros(pasajeros);
+
+                } else if (vehiculo instanceof VehiculoPickup) {
+
+                    VehiculoPickup pickup = (VehiculoPickup) vehiculo;
+
+                    double capacidadCarga = Double.parseDouble(
+                            txtCaracteristica.getText().trim());
+
+                    pickup.setCapacidadCarga(capacidadCarga);
+                }
+
+                // ACTUALIZAR DATOS GENERALES
+                vehiculo.setModelo(modelo);
+                vehiculo.setTarifaDiaria(tarifa);
+
+                // ACTUALIZAR TABLA E INDICADORES
                 cargarVehiculos();
                 actualizarIndicadores();
 
-                JOptionPane.showMessageDialog(this,
-                        "Vehiculo actualizado correctamente.");
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Vehículo actualizado correctamente.");
 
             } catch (NumberFormatException e) {
 
-                JOptionPane.showMessageDialog(this,
-                        "Debe ingresar una tarifa numerica.",
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Debe ingresar valores numéricos válidos.",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
 
             } catch (IllegalArgumentException e) {
 
-                JOptionPane.showMessageDialog(this,
+                JOptionPane.showMessageDialog(
+                        this,
                         e.getMessage(),
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
             }
         }
     }
-    
+ 
     private void actualizarCatalogo() {
 
         txtBuscarVehiculo.setText("");
@@ -801,14 +885,14 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Modelo", "Categoría", "Tarifa por día", "Estado"
+                "Modelo", "Categoría", "Característica", "Tarifa por día", "Estado"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

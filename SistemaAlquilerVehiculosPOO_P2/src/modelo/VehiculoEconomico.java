@@ -9,17 +9,18 @@ package modelo;
  * @author cmu08_12mttuz
  */
 public class VehiculoEconomico extends Vehiculo {
-    
+
     // ATRIBUTOS
     private double consumoCombustible;
 
     //CONSTRUCTOR
-    public VehiculoEconomico(String modelo, double tarifaDiaria, boolean disponible) {
-        
+    public VehiculoEconomico(String modelo, double tarifaDiaria,
+            boolean disponible, double consumoCombustible) {
+
         super(modelo, tarifaDiaria, disponible);
         setConsumoCombustible(consumoCombustible);
     }
-    
+
     // GETTER Y SETTER
     public double getConsumoCombustible() {
         return consumoCombustible;
@@ -34,12 +35,17 @@ public class VehiculoEconomico extends Vehiculo {
 
         this.consumoCombustible = consumoCombustible;
     }
-    
-    
+
     //METODO SOBREESCRITO
     @Override
     public String getCategoria() {
         return "Economico";
+    }
+
+    @Override
+    public String getCaracteristica() {
+        return String.format("%.1f L/100 km",
+                getConsumoCombustible());
     }
 
 }

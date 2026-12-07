@@ -41,4 +41,9 @@ public class VehiculoSUV extends Vehiculo {
         return "SUV";
     }
 
+    @Override
+    public String getCaracteristica() {
+        return getCantidadPasajeros() + " pasajeros";
+    }
+
 }

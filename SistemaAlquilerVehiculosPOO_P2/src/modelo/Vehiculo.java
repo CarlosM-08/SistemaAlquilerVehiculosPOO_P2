@@ -3,12 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package modelo;
+import interfaces.IExportable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
-public abstract class Vehiculo {
+public abstract class Vehiculo implements IExportable {
     
     //ATRIBUTOS
     private String modelo;    
@@ -58,9 +59,37 @@ public abstract class Vehiculo {
         this.disponible = disponible;
     }
     
-    //METODOS
+    //METODOS AGREGADOS    
+    public abstract String getCategoria();
     
-    public abstract String getCategoria();            
-    
-    
+    public abstract String getCaracteristica();
+
+    public double calcularCosto(int dias) {
+
+        if (dias <= 0) {
+            throw new IllegalArgumentException(
+                    "La cantidad de días debe ser mayor que cero.");
+        }
+
+        double costo = getTarifaDiaria() * dias;
+
+        if (!Double.isFinite(costo)) {
+            throw new IllegalArgumentException(
+                    "El costo calculado del alquiler no es válido.");
+        }
+
+        return costo;
+    }
+
+    //EXPORTAR VEHICULOS
+    @Override
+    public String exportarCSV() {
+
+        return IExportable.escaparCSV(getModelo()) + ","
+                + IExportable.escaparCSV(getCategoria()) + ","
+                + IExportable.escaparCSV(getCaracteristica()) + ","
+                + getTarifaDiaria() + ","
+                + (isDisponible() ? "Disponible" : "Alquilado");
+    }
+
 }//FIN DE CLASS
