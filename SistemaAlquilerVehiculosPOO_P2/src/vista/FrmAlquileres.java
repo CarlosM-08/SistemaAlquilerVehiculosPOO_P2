@@ -62,12 +62,21 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     private void cargarVehiculos() {
+
         cmbVehiculoAlquiler.removeAllItems();
 
+        int numero = 1;
+
         for (Vehiculo vehiculo : gestor.obtenerVehiculos()) {
+
             if (vehiculo.isDisponible()) {
-                cmbVehiculoAlquiler.addItem(vehiculo.getModelo());
+
+                cmbVehiculoAlquiler.addItem(
+                        String.format("%02d - %s",
+                                numero, vehiculo.getModelo()));
             }
+
+            numero++;
         }
 
         cmbVehiculoAlquiler.setSelectedIndex(-1);

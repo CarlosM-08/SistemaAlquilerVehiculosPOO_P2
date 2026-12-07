@@ -55,6 +55,75 @@ public class GestorAlquileres {
         clientes.add(cliente);
     }
 
+    // METODO PARA MODIFICAR CLIENTES
+    public void modificarCliente(Cliente cliente, String nombre, int edad, String identidad, String licencia) {
+
+        // VALIDAR QUE EL CLIENTE ESTE REGISTRADO
+        if (cliente == null || !clientes.contains(cliente)) {
+            throw new IllegalArgumentException(
+                    "El cliente no se encuentra registrado.");
+        }
+
+        // VALIDAR LOS NUEVOS DATOS
+        Cliente datosActualizados = new Cliente(
+                nombre, edad, identidad, licencia);
+
+        // VALIDAR QUE LA IDENTIDAD NO PERTENEZCA A OTRO CLIENTE
+        Cliente existente = buscarCliente(
+                datosActualizados.getIdentidad());
+
+        if (existente != null && existente != cliente) {
+            throw new IllegalArgumentException(
+                    "Ya existe otro cliente con esta identidad.");
+        }
+
+        // PROTEGER LOS DATOS DEL HISTORIAL DE ALQUILERES
+        for (Alquiler alquiler : alquileres) {
+
+            if (alquiler.getCliente() == cliente) {
+
+                if (!cliente.getIdentidad().equals(
+                        datosActualizados.getIdentidad())
+                        || !cliente.getNombre().equals(
+                                datosActualizados.getNombre())) {
+
+                    throw new IllegalArgumentException(
+                            "No se puede modificar el nombre o la identidad "
+                            + "de un cliente con historial de alquileres.");
+                }
+            }
+        }
+
+        // ACTUALIZAR LOS DATOS DEL CLIENTE
+        cliente.setNombre(datosActualizados.getNombre());
+        cliente.setEdad(datosActualizados.getEdad());
+        cliente.setIdentidad(datosActualizados.getIdentidad());
+        cliente.setLicencia(datosActualizados.getLicencia());
+    }
+
+    // METODO PARA ELIMINAR CLIENTES
+    public void eliminarCliente(Cliente cliente) {
+
+        // VALIDAR QUE EL CLIENTE ESTE REGISTRADO
+        if (cliente == null || !clientes.contains(cliente)) {
+            throw new IllegalArgumentException(
+                    "El cliente no se encuentra registrado.");
+        }
+
+        // VALIDAR QUE NO TENGA HISTORIAL DE ALQUILERES
+        for (Alquiler alquiler : alquileres) {
+
+            if (alquiler.getCliente() == cliente) {
+                throw new IllegalArgumentException(
+                        "No se puede eliminar un cliente "
+                        + "con historial de alquileres.");
+            }
+        }
+
+        // ELIMINAR CLIENTE DE LA LISTA
+        clientes.remove(cliente);
+    }
+
     // METODO PARA BUSCAR CLIENTES POR IDENTIDAD
     public Cliente buscarCliente(String identidad) {
 
@@ -92,6 +161,105 @@ public class GestorAlquileres {
 
         // AGREGAR VEHICULO A LA LISTA
         vehiculos.add(vehiculo);
+    }
+
+    // METODO PARA MODIFICAR VEHICULOS
+    public void modificarVehiculo(Vehiculo vehiculo, String modelo, double tarifa, String caracteristica) {
+
+        // VALIDAR QUE EL VEHICULO ESTE REGISTRADO
+        if (vehiculo == null || !vehiculos.contains(vehiculo)) {
+            throw new IllegalArgumentException(
+                    "El vehículo no se encuentra registrado.");
+        }
+
+        // VALIDAR LOS DATOS GENERALES
+        if (modelo == null || modelo.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El modelo del vehículo no puede estar vacío.");
+        }
+
+        if (!Double.isFinite(tarifa) || tarifa <= 0) {
+            throw new IllegalArgumentException(
+                    "La tarifa debe ser mayor que cero.");
+        }
+
+        if (caracteristica == null || caracteristica.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Debe completar la característica del vehículo.");
+        }
+
+        // PROTEGER EL HISTORIAL DE ALQUILERES
+        for (Alquiler alquiler : alquileres) {
+
+            if (alquiler.getVehiculo() == vehiculo
+                    && !vehiculo.getModelo().equals(modelo.trim())) {
+
+                throw new IllegalArgumentException(
+                        "No se puede modificar el modelo de un vehículo "
+                        + "con historial de alquileres.");
+            }
+        }
+
+        // ACTUALIZAR EL ATRIBUTO ESPECIFICO
+        if (vehiculo instanceof VehiculoEconomico) {
+
+            VehiculoEconomico economico = (VehiculoEconomico) vehiculo;
+
+            economico.setConsumoCombustible(
+                    Double.parseDouble(caracteristica.trim()));
+
+        } else if (vehiculo instanceof VehiculoSUV) {
+
+            VehiculoSUV suv = (VehiculoSUV) vehiculo;
+
+            suv.setCantidadPasajeros(
+                    Integer.parseInt(caracteristica.trim()));
+
+        } else if (vehiculo instanceof VehiculoPickup) {
+
+            VehiculoPickup pickup = (VehiculoPickup) vehiculo;
+
+            pickup.setCapacidadCarga(
+                    Double.parseDouble(caracteristica.trim()));
+
+        } else {
+
+            throw new IllegalArgumentException(
+                    "Categoría de vehículo no reconocida.");
+        }
+
+        // ACTUALIZAR LOS DATOS GENERALES
+        vehiculo.setModelo(modelo);
+        vehiculo.setTarifaDiaria(tarifa);
+    }
+
+    // METODO PARA ELIMINAR VEHICULOS
+    public void eliminarVehiculo(Vehiculo vehiculo) {
+
+        // VALIDAR QUE EL VEHICULO ESTE REGISTRADO
+        if (vehiculo == null || !vehiculos.contains(vehiculo)) {
+            throw new IllegalArgumentException(
+                    "El vehículo no se encuentra registrado.");
+        }
+
+        // VALIDAR LA DISPONIBILIDAD DEL VEHICULO
+        if (!vehiculo.isDisponible()) {
+            throw new IllegalArgumentException(
+                    "No se puede eliminar un vehículo no disponible.");
+        }
+
+        // VALIDAR QUE NO TENGA HISTORIAL DE ALQUILERES
+        for (Alquiler alquiler : alquileres) {
+
+            if (alquiler.getVehiculo() == vehiculo) {
+                throw new IllegalArgumentException(
+                        "No se puede eliminar un vehículo "
+                        + "con historial de alquileres.");
+            }
+        }
+
+        // ELIMINAR VEHICULO DEL CATALOGO
+        vehiculos.remove(vehiculo);
     }
 
     // METODO PARA OBTENER LOS VEHICULOS REGISTRADOS
@@ -220,6 +388,6 @@ public class GestorAlquileres {
             registrarVehiculo(vehiculo11);
             registrarVehiculo(vehiculo12);
         }
-    }
+    }    
 
 }

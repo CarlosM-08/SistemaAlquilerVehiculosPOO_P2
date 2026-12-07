@@ -469,7 +469,7 @@
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Component id="btnEditarVehiculo" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Component id="btnActualizarVehiculo" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnEliminarVehiculo" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Component id="pnlResumenDisponibilidad" min="-2" max="-2" attributes="0"/>
                               </Group>
@@ -507,7 +507,7 @@
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="btnNuevoVehiculo" alignment="3" min="-2" max="-2" attributes="0"/>
                                           <Component id="btnEditarVehiculo" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="btnActualizarVehiculo" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="btnEliminarVehiculo" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
@@ -658,21 +658,21 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditarVehiculoActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="btnActualizarVehiculo">
+            <Component class="javax.swing.JButton" name="btnEliminarVehiculo">
               <Properties>
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="dd" green="e8" red="fc" type="rgb"/>
+                  <Color blue="e2" green="e2" red="fd" type="rgb"/>
                 </Property>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI" size="13" style="1"/>
                 </Property>
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="12" green="5b" red="d6" type="rgb"/>
+                  <Color blue="1c" green="1c" red="b9" type="rgb"/>
                 </Property>
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/recursos/acciones/24px/actualizar_naranja.png"/>
+                  <Image iconType="3" name="/recursos/estados_y_resumenes/24px/advertencia.png"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Actualizar"/>
+                <Property name="text" type="java.lang.String" value="Eliminar"/>
                 <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
                   <Color id="Cursor de Mano"/>
                 </Property>
@@ -683,7 +683,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActualizarVehiculoActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEliminarVehiculoActionPerformed"/>
               </Events>
             </Component>
             <Container class="javax.swing.JPanel" name="pnlResumenDisponibilidad">

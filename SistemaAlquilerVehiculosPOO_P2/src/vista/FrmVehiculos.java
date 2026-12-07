@@ -402,15 +402,17 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
     private void editarVehiculo() {
 
-        // VALIDAR SELECCION
         int filaSeleccionada = tblVehiculosRegistrados.getSelectedRow();
 
+        // VALIDAR QUE EXISTA UN VEHICULO SELECCIONADO
         if (filaSeleccionada == -1) {
+
             JOptionPane.showMessageDialog(
                     this,
                     "Debe seleccionar un vehículo.",
                     "Advertencia",
                     JOptionPane.WARNING_MESSAGE);
+
             return;
         }
 
@@ -428,6 +430,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
 
         // CAMPO ESPECIFICO DE LA SUBCLASE
         JTextField txtCaracteristica = new JTextField();
+
         String etiquetaCaracteristica;
 
         if (vehiculo instanceof VehiculoEconomico) {
@@ -458,9 +461,11 @@ public class FrmVehiculos extends javax.swing.JFrame {
                     String.valueOf(pickup.getCapacidadCarga()));
 
         } else {
+
             JOptionPane.showMessageDialog(
                     this,
                     "Categoría de vehículo no reconocida.");
+
             return;
         }
 
@@ -482,55 +487,20 @@ public class FrmVehiculos extends javax.swing.JFrame {
         if (opcion == JOptionPane.OK_OPTION) {
 
             try {
+
                 String modelo = txtModelo.getText().trim();
 
                 double tarifa = Double.parseDouble(
                         txtTarifa.getText().trim());
 
-                // VALIDAR DATOS GENERALES ANTES DE MODIFICAR
-                if (modelo.isEmpty()) {
-                    throw new IllegalArgumentException(
-                            "El modelo del vehículo no puede estar vacío.");
-                }
+                String caracteristica = txtCaracteristica.getText().trim();
 
-                if (!Double.isFinite(tarifa) || tarifa <= 0) {
-                    throw new IllegalArgumentException(
-                            "La tarifa debe ser mayor que cero.");
-                }
-
-                // ACTUALIZAR ATRIBUTO ESPECIFICO
-                if (vehiculo instanceof VehiculoEconomico) {
-
-                    VehiculoEconomico economico
-                            = (VehiculoEconomico) vehiculo;
-
-                    double consumo = Double.parseDouble(
-                            txtCaracteristica.getText().trim());
-
-                    economico.setConsumoCombustible(consumo);
-
-                } else if (vehiculo instanceof VehiculoSUV) {
-
-                    VehiculoSUV suv = (VehiculoSUV) vehiculo;
-
-                    int pasajeros = Integer.parseInt(
-                            txtCaracteristica.getText().trim());
-
-                    suv.setCantidadPasajeros(pasajeros);
-
-                } else if (vehiculo instanceof VehiculoPickup) {
-
-                    VehiculoPickup pickup = (VehiculoPickup) vehiculo;
-
-                    double capacidadCarga = Double.parseDouble(
-                            txtCaracteristica.getText().trim());
-
-                    pickup.setCapacidadCarga(capacidadCarga);
-                }
-
-                // ACTUALIZAR DATOS GENERALES
-                vehiculo.setModelo(modelo);
-                vehiculo.setTarifaDiaria(tarifa);
+                // MODIFICAR VEHICULO MEDIANTE EL GESTOR
+                gestor.modificarVehiculo(
+                        vehiculo,
+                        modelo,
+                        tarifa,
+                        caracteristica);
 
                 // ACTUALIZAR TABLA E INDICADORES
                 cargarVehiculos();
@@ -558,7 +528,64 @@ public class FrmVehiculos extends javax.swing.JFrame {
             }
         }
     }
- 
+
+    private void eliminarVehiculo() {
+
+        int filaSeleccionada = tblVehiculosRegistrados.getSelectedRow();
+
+        // VALIDAR QUE EXISTA UNA FILA SELECCIONADA
+        if (filaSeleccionada == -1) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Debe seleccionar un vehículo.",
+                    "Advertencia",
+                    JOptionPane.WARNING_MESSAGE);
+
+            return;
+        }
+
+        // OBTENER EL VEHICULO SELECCIONADO
+        int filaModelo = tblVehiculosRegistrados
+                .convertRowIndexToModel(filaSeleccionada);
+
+        Vehiculo vehiculo = gestor.obtenerVehiculos().get(filaModelo);
+
+        // SOLICITAR CONFIRMACION
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea eliminar el vehículo "
+                + vehiculo.getModelo() + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            // ELIMINAR VEHICULO
+            gestor.eliminarVehiculo(vehiculo);
+
+            // ACTUALIZAR CATALOGO E INDICADORES
+            actualizarCatalogo();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Vehículo eliminado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     private void actualizarCatalogo() {
 
         txtBuscarVehiculo.setText("");
@@ -648,7 +675,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
         tblVehiculosRegistrados = new javax.swing.JTable();
         btnNuevoVehiculo = new javax.swing.JButton();
         btnEditarVehiculo = new javax.swing.JButton();
-        btnActualizarVehiculo = new javax.swing.JButton();
+        btnEliminarVehiculo = new javax.swing.JButton();
         pnlResumenDisponibilidad = new javax.swing.JPanel();
         lblIconoResumenDisponibilidad = new javax.swing.JLabel();
         lblTituloResumenDisponibilidad = new javax.swing.JLabel();
@@ -932,16 +959,16 @@ public class FrmVehiculos extends javax.swing.JFrame {
         btnEditarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
         btnEditarVehiculo.addActionListener(this::btnEditarVehiculoActionPerformed);
 
-        btnActualizarVehiculo.setBackground(new java.awt.Color(252, 232, 221));
-        btnActualizarVehiculo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
-        btnActualizarVehiculo.setForeground(new java.awt.Color(214, 91, 18));
-        btnActualizarVehiculo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/acciones/24px/actualizar_naranja.png"))); // NOI18N
-        btnActualizarVehiculo.setText("Actualizar");
-        btnActualizarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnActualizarVehiculo.setFocusPainted(false);
-        btnActualizarVehiculo.setIconTextGap(8);
-        btnActualizarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
-        btnActualizarVehiculo.addActionListener(this::btnActualizarVehiculoActionPerformed);
+        btnEliminarVehiculo.setBackground(new java.awt.Color(253, 226, 226));
+        btnEliminarVehiculo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        btnEliminarVehiculo.setForeground(new java.awt.Color(185, 28, 28));
+        btnEliminarVehiculo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/estados_y_resumenes/24px/advertencia.png"))); // NOI18N
+        btnEliminarVehiculo.setText("Eliminar");
+        btnEliminarVehiculo.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEliminarVehiculo.setFocusPainted(false);
+        btnEliminarVehiculo.setIconTextGap(8);
+        btnEliminarVehiculo.setPreferredSize(new java.awt.Dimension(130, 42));
+        btnEliminarVehiculo.addActionListener(this::btnEliminarVehiculoActionPerformed);
 
         pnlResumenDisponibilidad.setBackground(new java.awt.Color(221, 238, 255));
 
@@ -1006,7 +1033,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                             .addGap(18, 18, 18)
                             .addComponent(btnEditarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addComponent(btnActualizarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnEliminarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(pnlResumenDisponibilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(scrVehiculosRegistrados, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 890, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -1036,7 +1063,7 @@ public class FrmVehiculos extends javax.swing.JFrame {
                                 .addGroup(pnlCatalogoVehiculosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(btnNuevoVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(btnEditarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnActualizarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addComponent(btnEliminarVehiculo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addComponent(lblIconoBuscarVehiculos))
                 .addGap(104, 104, 104))
         );
@@ -1282,10 +1309,10 @@ public class FrmVehiculos extends javax.swing.JFrame {
         editarVehiculo();
     }//GEN-LAST:event_btnEditarVehiculoActionPerformed
 
-    private void btnActualizarVehiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarVehiculoActionPerformed
+    private void btnEliminarVehiculoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarVehiculoActionPerformed
         // TODO add your handling code here:
-        actualizarCatalogo();
-    }//GEN-LAST:event_btnActualizarVehiculoActionPerformed
+        eliminarVehiculo();
+    }//GEN-LAST:event_btnEliminarVehiculoActionPerformed
 
     private void btnClientesVehiculosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesVehiculosActionPerformed
         // TODO add your handling code here:
@@ -1323,10 +1350,10 @@ public class FrmVehiculos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnActualizarVehiculo;
     private javax.swing.JButton btnAlquileresVehiculos;
     private javax.swing.JButton btnClientesVehiculos;
     private javax.swing.JButton btnEditarVehiculo;
+    private javax.swing.JButton btnEliminarVehiculo;
     private javax.swing.JButton btnInicioVehiculos;
     private javax.swing.JButton btnNuevoVehiculo;
     private javax.swing.JButton btnSalirVehiculos;

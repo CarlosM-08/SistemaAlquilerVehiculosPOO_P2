@@ -28,6 +28,8 @@ public class FrmClientes extends javax.swing.JFrame {
     
     //ATRIBUTO DEL NUEVO ELEMENTO AGREGADO    
     private TableRowSorter<DefaultTableModel> ordenador;
+    
+    private Cliente clienteSeleccionado;
 
     public FrmClientes() {
         this(new GestorAlquileres());
@@ -80,14 +82,21 @@ public class FrmClientes extends javax.swing.JFrame {
     
     //METODOS AGREGADOS
     private void limpiarCampos() {
+
         txtNombreCliente.setText("");
         txtEdadCliente.setText("");
         txtIdentidadCliente.setText("");
         txtLicenciaCliente.setText("");
 
+        clienteSeleccionado = null;
+
+        tblClientesRegistrados.clearSelection();
+
+        btnGuardarCliente.setText("Guardar");
+
         txtNombreCliente.requestFocusInWindow();
     }
-    
+
     private void validarCampos() {
         if (txtNombreCliente.getText().trim().isEmpty()
                 || txtEdadCliente.getText().trim().isEmpty()
@@ -97,9 +106,10 @@ public class FrmClientes extends javax.swing.JFrame {
             throw new IllegalArgumentException(
                     "Debe completar todos los campos.");
         }
-    }
+    }    
     
     private void guardarCliente() {
+
         try {
             validarCampos();
 
@@ -108,31 +118,52 @@ public class FrmClientes extends javax.swing.JFrame {
             String identidad = txtIdentidadCliente.getText().trim();
             String licencia = txtLicenciaCliente.getText().trim();
 
-            Cliente cliente = new Cliente(nombre, edad, identidad, licencia);
+            String mensaje;
 
-            gestor.registrarCliente(cliente);
+            // REGISTRAR O MODIFICAR SEGUN CORRESPONDA
+            if (clienteSeleccionado == null) {
+
+                Cliente cliente = new Cliente(
+                        nombre, edad, identidad, licencia);
+
+                gestor.registrarCliente(cliente);
+
+                mensaje = "Cliente registrado correctamente.";
+
+            } else {
+
+                gestor.modificarCliente(
+                        clienteSeleccionado,
+                        nombre,
+                        edad,
+                        identidad,
+                        licencia);
+
+                mensaje = "Cliente modificado correctamente.";
+            }
+
             cargarClientes();
             actualizarIndicadores();
-
-            JOptionPane.showMessageDialog(this,
-                    "Cliente registrado correctamente.");
-
             limpiarCampos();
 
+            JOptionPane.showMessageDialog(this, mensaje);
+
         } catch (NumberFormatException e) {
+
             JOptionPane.showMessageDialog(this,
-                    "La edad debe ser un numero entero.",
+                    "La edad debe ser un número entero.",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
 
         } catch (IllegalArgumentException e) {
+
             JOptionPane.showMessageDialog(this,
                     e.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
     private void cargarClientes() {
 
         DefaultTableModel modeloTabla
@@ -149,7 +180,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 cliente.getLicencia()
             });
         }
-    }
+    }    
     
     private void actualizarIndicadores() {
 
@@ -227,12 +258,94 @@ public class FrmClientes extends javax.swing.JFrame {
 
         this.dispose();
     }
- 
+
     private void abrirAlquileres() {
         FrmAlquileres frm = new FrmAlquileres(gestor);
         frm.setLocationRelativeTo(null);
         frm.setVisible(true);
         dispose();
+    }
+
+    // CARGAR DATOS DEL CLIENTE SELECCIONADO
+    private void cargarClienteSeleccionado() {
+
+        int filaSeleccionada = tblClientesRegistrados.getSelectedRow();
+
+        if (filaSeleccionada == -1) {
+            return;
+        }
+
+        int filaModelo = tblClientesRegistrados
+                .convertRowIndexToModel(filaSeleccionada);
+
+        clienteSeleccionado = gestor.obtenerClientes().get(filaModelo);
+
+        txtNombreCliente.setText(clienteSeleccionado.getNombre());
+        txtEdadCliente.setText(String.valueOf(clienteSeleccionado.getEdad()));
+        txtIdentidadCliente.setText(clienteSeleccionado.getIdentidad());
+        txtLicenciaCliente.setText(clienteSeleccionado.getLicencia());
+
+        btnGuardarCliente.setText("Modificar");
+    }
+
+    // METODO PARA ELIMINAR UN CLIENTE
+    private void eliminarCliente() {
+
+        int filaSeleccionada = tblClientesRegistrados.getSelectedRow();
+
+        // VALIDAR QUE EXISTA UNA FILA SELECCIONADA
+        if (filaSeleccionada == -1) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Debe seleccionar un cliente.",
+                    "Advertencia",
+                    JOptionPane.WARNING_MESSAGE);
+
+            return;
+        }
+
+        // OBTENER EL CLIENTE SELECCIONADO
+        int filaModelo = tblClientesRegistrados
+                .convertRowIndexToModel(filaSeleccionada);
+
+        Cliente cliente = gestor.obtenerClientes().get(filaModelo);
+
+        // SOLICITAR CONFIRMACION
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea eliminar al cliente "
+                + cliente.getNombre() + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            // ELIMINAR CLIENTE
+            gestor.eliminarCliente(cliente);
+
+            // ACTUALIZAR INFORMACION
+            cargarClientes();
+            actualizarIndicadores();
+            limpiarCampos();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Cliente eliminado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
 
@@ -275,6 +388,7 @@ public class FrmClientes extends javax.swing.JFrame {
         txtLicenciaCliente = new javax.swing.JTextField();
         btnGuardarCliente = new javax.swing.JButton();
         btnLimpiarCliente = new javax.swing.JButton();
+        btnEliminarCliente = new javax.swing.JButton();
         pnlClientesRegistrados = new javax.swing.JPanel();
         lblIconoClientesRegistrados = new javax.swing.JLabel();
         lblTituloClientesRegistrados = new javax.swing.JLabel();
@@ -550,10 +664,23 @@ public class FrmClientes extends javax.swing.JFrame {
         btnLimpiarCliente.setPreferredSize(new java.awt.Dimension(125, 42));
         btnLimpiarCliente.addActionListener(this::btnLimpiarClienteActionPerformed);
 
+        btnEliminarCliente.setBackground(new java.awt.Color(253, 226, 226));
+        btnEliminarCliente.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnEliminarCliente.setForeground(new java.awt.Color(185, 28, 28));
+        btnEliminarCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/estados_y_resumenes/24px/advertencia.png"))); // NOI18N
+        btnEliminarCliente.setText("Eliminar");
+        btnEliminarCliente.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnEliminarCliente.setFocusPainted(false);
+        btnEliminarCliente.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnEliminarCliente.setIconTextGap(8);
+        btnEliminarCliente.setPreferredSize(new java.awt.Dimension(125, 42));
+        btnEliminarCliente.addActionListener(this::btnEliminarClienteActionPerformed);
+
         javax.swing.GroupLayout pnlRegistroClientesLayout = new javax.swing.GroupLayout(pnlRegistroClientes);
         pnlRegistroClientes.setLayout(pnlRegistroClientesLayout);
         pnlRegistroClientesLayout.setHorizontalGroup(
             pnlRegistroClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(sepDatosCliente, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addGroup(pnlRegistroClientesLayout.createSequentialGroup()
                 .addGroup(pnlRegistroClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlRegistroClientesLayout.createSequentialGroup()
@@ -576,9 +703,11 @@ public class FrmClientes extends javax.swing.JFrame {
                                     .addComponent(btnLimpiarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addComponent(txtLicenciaCliente, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(txtIdentidadCliente, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtEdadCliente, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                .addComponent(txtEdadCliente, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(pnlRegistroClientesLayout.createSequentialGroup()
+                        .addGap(77, 77, 77)
+                        .addComponent(btnEliminarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(22, 22, 22))
-            .addComponent(sepDatosCliente, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         pnlRegistroClientesLayout.setVerticalGroup(
             pnlRegistroClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -609,10 +738,12 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addComponent(lblLicenciaCliente)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtLicenciaCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(54, 54, 54)
+                .addGap(40, 40, 40)
                 .addGroup(pnlRegistroClientesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGuardarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLimpiarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnEliminarCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -673,6 +804,11 @@ public class FrmClientes extends javax.swing.JFrame {
         tblClientesRegistrados.setRowHeight(30);
         tblClientesRegistrados.setSelectionBackground(new java.awt.Color(234, 227, 250));
         tblClientesRegistrados.setSelectionForeground(new java.awt.Color(16, 43, 80));
+        tblClientesRegistrados.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblClientesRegistradosMouseClicked(evt);
+            }
+        });
         scrClientesRegistrados.setViewportView(tblClientesRegistrados);
 
         pnlTotalClientes.setBackground(new java.awt.Color(221, 238, 255));
@@ -788,7 +924,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addGroup(pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblTextoClientesInactivos)
                     .addComponent(lblCantidadClientesInactivos))
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
         pnlClientesInactivosLayout.setVerticalGroup(
             pnlClientesInactivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -935,6 +1071,18 @@ public class FrmClientes extends javax.swing.JFrame {
         abrirAlquileres();
     }//GEN-LAST:event_btnAlquileresClientesActionPerformed
 
+    private void tblClientesRegistradosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClientesRegistradosMouseClicked
+        // TODO add your handling code here:
+        if (evt.getClickCount() == 2) {
+            cargarClienteSeleccionado();
+        }
+    }//GEN-LAST:event_tblClientesRegistradosMouseClicked
+
+    private void btnEliminarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarClienteActionPerformed
+        // TODO add your handling code here:
+        eliminarCliente();
+    }//GEN-LAST:event_btnEliminarClienteActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -963,6 +1111,7 @@ public class FrmClientes extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAlquileresClientes;
     private javax.swing.JButton btnClientesClientes;
+    private javax.swing.JButton btnEliminarCliente;
     private javax.swing.JButton btnGuardarCliente;
     private javax.swing.JButton btnInicioClientes;
     private javax.swing.JButton btnLimpiarCliente;
