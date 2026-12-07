@@ -458,10 +458,12 @@
                           </Group>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                               <Component id="lblFechaDevolucion" min="-2" max="-2" attributes="0"/>
-                              <Component id="lblFechaAlquiler" min="-2" max="-2" attributes="0"/>
-                              <Component id="spnDiasAlquiler" max="32767" attributes="0"/>
-                              <Component id="lblDiasAlquiler" min="-2" max="-2" attributes="0"/>
-                              <Component id="cmbVehiculoAlquiler" max="32767" attributes="0"/>
+                              <Group type="102" attributes="0">
+                                  <Component id="lblDiasAlquiler" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace max="32767" attributes="0"/>
+                                  <Component id="jCheckBox1" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <Component id="cmbVehiculoAlquiler" pref="263" max="32767" attributes="0"/>
                               <Component id="lblVehiculoAlquiler" min="-2" max="-2" attributes="0"/>
                               <Component id="cmbClienteAlquiler" max="32767" attributes="0"/>
                               <Component id="lblClienteAlquiler" min="-2" max="-2" attributes="0"/>
@@ -472,11 +474,13 @@
                                   <Component id="lblTituloRegistroAlquiler" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Component id="txtFechaAlquiler" alignment="0" max="32767" attributes="0"/>
-                              <Component id="txtFechaDevolucion" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtFechaDevolucion" alignment="0" max="32767" attributes="0"/>
+                              <Component id="lblFechaAlquiler" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="spnDiasAlquiler" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Component id="pnlTotalPagarAlquiler" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="20" max="32767" attributes="0"/>
+                      <EmptySpace pref="19" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -502,7 +506,10 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbVehiculoAlquiler" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="lblDiasAlquiler" min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblDiasAlquiler" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="jCheckBox1" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="spnDiasAlquiler" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -513,7 +520,7 @@
                       <Component id="lblFechaDevolucion" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtFechaDevolucion" min="-2" pref="31" max="-2" attributes="0"/>
-                      <EmptySpace pref="17" max="32767" attributes="0"/>
+                      <EmptySpace pref="16" max="32767" attributes="0"/>
                       <Component id="pnlTotalPagarAlquiler" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
@@ -814,6 +821,11 @@
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegistrarAlquilerActionPerformed"/>
               </Events>
+            </Component>
+            <Component class="javax.swing.JCheckBox" name="jCheckBox1">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Incluir Seguro"/>
+              </Properties>
             </Component>
           </SubComponents>
         </Container>
