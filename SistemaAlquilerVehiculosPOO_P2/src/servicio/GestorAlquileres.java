@@ -267,8 +267,16 @@ public class GestorAlquileres {
         return new ArrayList<>(vehiculos);
     }
 
-    // METODO PARA REGISTRAR ALQUILERES
-    public Alquiler registrarAlquiler(Cliente cliente, Vehiculo vehiculo, int dias) {
+    // METODO PARA REGISTRAR ALQUILERES SIN SEGURO
+    public Alquiler registrarAlquiler(Cliente cliente,
+            Vehiculo vehiculo, int dias) {
+
+        return registrarAlquiler(cliente, vehiculo, dias, false);
+    }
+
+    // METODO PARA REGISTRAR ALQUILERES CON OPCION DE SEGURO
+    public Alquiler registrarAlquiler(Cliente cliente,
+            Vehiculo vehiculo, int dias, boolean incluyeSeguro) {
 
         // VALIDAR QUE EL CLIENTE ESTE REGISTRADO
         if (cliente == null || !clientes.contains(cliente)) {
@@ -284,14 +292,18 @@ public class GestorAlquileres {
 
         // VALIDAR QUE EL VEHICULO NO TENGA UN ALQUILER ACTIVO
         for (Alquiler alquiler : alquileres) {
-            if (alquiler.getVehiculo() == vehiculo && alquiler.isActivo()) {
+
+            if (alquiler.getVehiculo() == vehiculo
+                    && alquiler.isActivo()) {
+
                 throw new IllegalArgumentException(
                         "El vehículo ya tiene un alquiler activo.");
             }
         }
 
         // CREAR UN NUEVO ALQUILER
-        Alquiler nuevoAlquiler = new Alquiler(cliente, vehiculo, dias);
+        Alquiler nuevoAlquiler = new Alquiler(
+                cliente, vehiculo, dias, incluyeSeguro);
 
         // GUARDAR EL ALQUILER EN LA LISTA
         alquileres.add(nuevoAlquiler);
@@ -388,6 +400,6 @@ public class GestorAlquileres {
             registrarVehiculo(vehiculo11);
             registrarVehiculo(vehiculo12);
         }
-    }    
+    }
 
 }

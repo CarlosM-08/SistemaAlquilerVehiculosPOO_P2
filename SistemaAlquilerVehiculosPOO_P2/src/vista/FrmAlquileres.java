@@ -784,7 +784,8 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnRegistrarAlquiler.setPreferredSize(new java.awt.Dimension(125, 35));
         btnRegistrarAlquiler.addActionListener(this::btnRegistrarAlquilerActionPerformed);
 
-        jCheckBox1.setText("Incluir Seguro");
+        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jCheckBox1.setText("Seguro +$5/día");
 
         javax.swing.GroupLayout pnlRegistroAlquileresLayout = new javax.swing.GroupLayout(pnlRegistroAlquileres);
         pnlRegistroAlquileres.setLayout(pnlRegistroAlquileresLayout);
@@ -799,10 +800,6 @@ public class FrmAlquileres extends javax.swing.JFrame {
                         .addComponent(btnLimpiarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(lblFechaDevolucion)
-                        .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
-                            .addComponent(lblDiasAlquiler)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jCheckBox1))
                         .addComponent(cmbVehiculoAlquiler, 0, 263, Short.MAX_VALUE)
                         .addComponent(lblVehiculoAlquiler)
                         .addComponent(cmbClienteAlquiler, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -815,7 +812,12 @@ public class FrmAlquileres extends javax.swing.JFrame {
                         .addComponent(txtFechaAlquiler, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(txtFechaDevolucion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblFechaAlquiler)
-                        .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
+                                .addComponent(lblDiasAlquiler)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jCheckBox1))
+                            .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(19, Short.MAX_VALUE))
         );

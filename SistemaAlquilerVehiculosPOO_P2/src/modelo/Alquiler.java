@@ -22,20 +22,25 @@ public class Alquiler implements IExportable{
     private LocalDate fechaDevolucion;
     private double total;
     private boolean activo;
+    private boolean incluyeSeguro;
+    
+    // CONSTANTE
+    private static final double TARIFA_SEGURO_DIARIA = 5.00;
 
-    // CONSTRUCTOR
+    // CONSTRUCTOR SIN SEGURO
     public Alquiler(Cliente cliente, Vehiculo vehiculo, int dias) {
+
+        this(cliente, vehiculo, dias, false);
+    }
+
+// CONSTRUCTOR CON OPCION DE SEGURO
+    public Alquiler(Cliente cliente, Vehiculo vehiculo,
+            int dias, boolean incluyeSeguro) {
 
         // VALIDAR CLIENTE Y VEHICULO
         if (cliente == null || vehiculo == null) {
             throw new IllegalArgumentException(
                     "Debe proporcionar un cliente y un vehículo válidos.");
-        }
-
-        // VALIDAR DIAS
-        if (dias <= 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad de días debe ser mayor que cero.");
         }
 
         // VALIDAR DISPONIBILIDAD
@@ -48,18 +53,19 @@ public class Alquiler implements IExportable{
         this.cliente = cliente;
         this.vehiculo = vehiculo;
         this.dias = dias;
+        this.incluyeSeguro = incluyeSeguro;
+
+        // CALCULAR TOTAL DEL ALQUILER
+        this.total = calcularTotal(vehiculo, dias, incluyeSeguro);
 
         // CALCULAR FECHAS
         this.fechaAlquiler = LocalDate.now();
         this.fechaDevolucion = fechaAlquiler.plusDays(dias);
 
-        // CALCULAR TOTAL DEL ALQUILER
-        this.total = vehiculo.calcularCosto(dias);
-
         // ACTUALIZAR ESTADOS
         this.activo = true;
         this.vehiculo.setDisponible(false);
-    }
+    }//Fin de Constructor
 
     // METODOS GETTER
     public Cliente getCliente() {
@@ -90,6 +96,10 @@ public class Alquiler implements IExportable{
         return activo;
     }
 
+    public boolean isIncluyeSeguro() {
+        return incluyeSeguro;
+    }
+
     // METODO PARA FINALIZAR EL ALQUILER
     public void finalizarAlquiler() {
 
@@ -97,8 +107,31 @@ public class Alquiler implements IExportable{
             this.activo = false;
             vehiculo.setDisponible(true);
         }
-    }  
-    
+    }
+
+    // METODO PARA CALCULAR EL TOTAL DEL ALQUILER
+    public static double calcularTotal(Vehiculo vehiculo,
+            int dias, boolean incluyeSeguro) {
+
+        if (vehiculo == null) {
+            throw new IllegalArgumentException(
+                    "Debe seleccionar un vehículo válido.");
+        }
+
+        double total = vehiculo.calcularCosto(dias);
+
+        if (incluyeSeguro) {
+            total += TARIFA_SEGURO_DIARIA * dias;
+        }
+
+        if (!Double.isFinite(total)) {
+            throw new IllegalArgumentException(
+                    "El importe total del alquiler no es válido.");
+        }
+
+        return total;
+    }
+
     //EXPORTAR ALQUILERES
     @Override
     public String exportarCSV() {
