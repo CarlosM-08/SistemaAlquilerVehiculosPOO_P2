@@ -131,8 +131,9 @@ public class Alquiler implements IExportable{
 
         return total;
     }
-
-    //EXPORTAR ALQUILERES
+    
+    
+    // METODO PARA EXPORTAR ALQUILERES
     @Override
     public String exportarCSV() {
 
@@ -142,6 +143,7 @@ public class Alquiler implements IExportable{
                 + getDias() + ","
                 + getFechaAlquiler() + ","
                 + getFechaDevolucion() + ","
+                + (isIncluyeSeguro() ? "Sí" : "No") + ","
                 + getTotal() + ","
                 + (isActivo() ? "Activo" : "Finalizado");
     }

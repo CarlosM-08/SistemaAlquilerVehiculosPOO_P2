@@ -40,7 +40,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         cargarVehiculos();
         actualizarFechas();
         cargarAlquileres();
-        actualizarIndicadores();        
+        actualizarIndicadores();
 
         ordenador = new TableRowSorter<>(
                 (DefaultTableModel) tblHistorialAlquileres.getModel());
@@ -124,8 +124,12 @@ public class FrmAlquileres extends javax.swing.JFrame {
 
         int dias = (int) spnDiasAlquiler.getValue();
 
+        boolean incluyeSeguro = chkIncluyeSeguro.isSelected();
+
         try {
-            double total = vehiculo.calcularCosto(dias);
+
+            double total = Alquiler.calcularTotal(
+                    vehiculo, dias, incluyeSeguro);
 
             lblValorTotalPagar.setText(
                     String.format("$%.2f", total));
@@ -237,18 +241,21 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     private void cargarAlquileres() {
+
         DefaultTableModel modelo
                 = (DefaultTableModel) tblHistorialAlquileres.getModel();
 
         modelo.setRowCount(0);
 
         for (Alquiler alquiler : gestor.obtenerAlquileres()) {
+
             modelo.addRow(new Object[]{
                 alquiler.getCliente().getNombre(),
                 alquiler.getVehiculo().getModelo(),
                 alquiler.getDias(),
                 alquiler.getFechaAlquiler().toString(),
                 alquiler.getFechaDevolucion().toString(),
+                alquiler.isIncluyeSeguro() ? "Sí" : "No",
                 alquiler.getTotal(),
                 alquiler.isActivo() ? "Activo" : "Finalizado"
             });
@@ -256,7 +263,8 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     private void configurarTabla() {
-        // Configurar encabezado
+
+        // CONFIGURAR ENCABEZADO
         tblHistorialAlquileres.getTableHeader().setBackground(
                 new java.awt.Color(224, 221, 246));
 
@@ -266,7 +274,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         tblHistorialAlquileres.getTableHeader().setFont(
                 new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
 
-        // Configurar alineación
+        // CONFIGURAR ALINEACION
         DefaultTableCellRenderer centrado
                 = new DefaultTableCellRenderer();
 
@@ -282,34 +290,47 @@ public class FrmAlquileres extends javax.swing.JFrame {
         tblHistorialAlquileres.getColumnModel().getColumn(4)
                 .setCellRenderer(centrado);
 
-        // Configurar ancho de columnas
-        int[] anchos = {105, 105, 35, 80, 80, 65, 80};
+        tblHistorialAlquileres.getColumnModel().getColumn(5)
+                .setCellRenderer(centrado);
+
+        // CONFIGURAR ANCHO DE COLUMNAS
+        int[] anchos = {90, 90, 35, 75, 75, 50, 65, 70};
 
         for (int i = 0; i < anchos.length; i++) {
+
             tblHistorialAlquileres.getColumnModel().getColumn(i)
                     .setPreferredWidth(anchos[i]);
         }
 
-        // Configurar formato monetario
-        DefaultTableCellRenderer moneda = new DefaultTableCellRenderer() {
+        // CONFIGURAR FORMATO MONETARIO
+        DefaultTableCellRenderer moneda
+                = new DefaultTableCellRenderer() {
+
             @Override
             protected void setValue(Object value) {
+
                 if (value instanceof Number) {
+
                     setText(String.format("$%.2f",
                             ((Number) value).doubleValue()));
+
                 } else {
+
                     super.setValue(value);
                 }
             }
         };
 
-        moneda.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        moneda.setHorizontalAlignment(
+                javax.swing.SwingConstants.CENTER);
 
-        tblHistorialAlquileres.getColumnModel().getColumn(5)
+        tblHistorialAlquileres.getColumnModel().getColumn(6)
                 .setCellRenderer(moneda);
 
-        // Configurar colores de los estados
-        DefaultTableCellRenderer estado = new DefaultTableCellRenderer() {
+        // CONFIGURAR COLORES DE LOS ESTADOS
+        DefaultTableCellRenderer estado
+                = new DefaultTableCellRenderer() {
+
             @Override
             public java.awt.Component getTableCellRendererComponent(
                     javax.swing.JTable table, Object value,
@@ -319,15 +340,26 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 super.getTableCellRendererComponent(
                         table, value, isSelected, hasFocus, row, column);
 
-                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                setHorizontalAlignment(
+                        javax.swing.SwingConstants.CENTER);
 
                 if (!isSelected) {
+
                     if ("Activo".equals(value)) {
-                        setBackground(new java.awt.Color(255, 216, 194));
-                        setForeground(new java.awt.Color(156, 70, 20));
+
+                        setBackground(
+                                new java.awt.Color(255, 216, 194));
+
+                        setForeground(
+                                new java.awt.Color(156, 70, 20));
+
                     } else {
-                        setBackground(new java.awt.Color(214, 213, 250));
-                        setForeground(new java.awt.Color(16, 43, 80));
+
+                        setBackground(
+                                new java.awt.Color(214, 213, 250));
+
+                        setForeground(
+                                new java.awt.Color(16, 43, 80));
                     }
                 }
 
@@ -335,7 +367,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
             }
         };
 
-        tblHistorialAlquileres.getColumnModel().getColumn(6)
+        tblHistorialAlquileres.getColumnModel().getColumn(7)
                 .setCellRenderer(estado);
     }
     
@@ -899,14 +931,14 @@ public class FrmAlquileres extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Cliente", "Vehículo", "Días", "Alquiler", "Devolución", "Total", "Estado"
+                "Cliente", "Vehículo", "Días", "Alquiler", "Devolución", "Seguro", "Total", "Estado"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
