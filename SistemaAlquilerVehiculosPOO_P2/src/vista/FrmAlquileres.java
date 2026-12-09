@@ -188,24 +188,34 @@ public class FrmAlquileres extends javax.swing.JFrame {
     }
 
     private void registrarAlquiler() {
+
         try {
+
             Cliente cliente = obtenerClienteSeleccionado();
             Vehiculo vehiculo = obtenerVehiculoSeleccionado();
+
             int dias = (int) spnDiasAlquiler.getValue();
 
+            boolean incluyeSeguro = chkIncluyeSeguro.isSelected();
+
+            // VALIDAR CLIENTE
             if (cliente == null) {
                 throw new IllegalArgumentException(
                         "Debe seleccionar un cliente.");
             }
 
+            // VALIDAR VEHICULO
             if (vehiculo == null) {
                 throw new IllegalArgumentException(
                         "Debe seleccionar un vehículo.");
             }
 
-            gestor.registrarAlquiler(cliente, vehiculo, dias);
+            // REGISTRAR ALQUILER
+            gestor.registrarAlquiler(
+                    cliente, vehiculo, dias, incluyeSeguro);
 
-            cargarVehiculos();            
+            // ACTUALIZAR INFORMACION
+            cargarVehiculos();
             cargarAlquileres();
             actualizarIndicadores();
             limpiarCampos();
@@ -217,6 +227,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                     JOptionPane.INFORMATION_MESSAGE);
 
         } catch (IllegalArgumentException e) {
+
             JOptionPane.showMessageDialog(
                     this,
                     e.getMessage(),
@@ -347,16 +358,20 @@ public class FrmAlquileres extends javax.swing.JFrame {
         lblValorFinalizados.setText(String.valueOf(finalizados));
         lblValorIngresos.setText(String.format("$%.2f", ingresos));
     }
-    
+
     private void limpiarCampos() {
+
         cmbClienteAlquiler.setSelectedIndex(-1);
         cmbVehiculoAlquiler.setSelectedIndex(-1);
+
+        chkIncluyeSeguro.setSelected(false);
+
         spnDiasAlquiler.setValue(1);
 
         actualizarFechas();
         calcularTotal();
     }
-    
+
     private void filtrarAlquileres() {
         String texto = txtBuscarAlquileres.getText().trim();
 
@@ -461,7 +476,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
         lblValorTotalPagar = new javax.swing.JLabel();
         btnLimpiarAlquiler = new javax.swing.JButton();
         btnRegistrarAlquiler = new javax.swing.JButton();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        chkIncluyeSeguro = new javax.swing.JCheckBox();
         pnlHistorialAlquileres = new javax.swing.JPanel();
         lblIconoHistorialAlquileres = new javax.swing.JLabel();
         lblTituloHistorialAlquileres = new javax.swing.JLabel();
@@ -784,8 +799,9 @@ public class FrmAlquileres extends javax.swing.JFrame {
         btnRegistrarAlquiler.setPreferredSize(new java.awt.Dimension(125, 35));
         btnRegistrarAlquiler.addActionListener(this::btnRegistrarAlquilerActionPerformed);
 
-        jCheckBox1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jCheckBox1.setText("Seguro +$5/día");
+        chkIncluyeSeguro.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        chkIncluyeSeguro.setText("Seguro +$5/día");
+        chkIncluyeSeguro.addActionListener(this::chkIncluyeSeguroActionPerformed);
 
         javax.swing.GroupLayout pnlRegistroAlquileresLayout = new javax.swing.GroupLayout(pnlRegistroAlquileres);
         pnlRegistroAlquileres.setLayout(pnlRegistroAlquileresLayout);
@@ -816,7 +832,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                             .addGroup(pnlRegistroAlquileresLayout.createSequentialGroup()
                                 .addComponent(lblDiasAlquiler)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jCheckBox1))
+                                .addComponent(chkIncluyeSeguro))
                             .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(pnlTotalPagarAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(19, Short.MAX_VALUE))
@@ -843,7 +859,7 @@ public class FrmAlquileres extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlRegistroAlquileresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblDiasAlquiler)
-                    .addComponent(jCheckBox1))
+                    .addComponent(chkIncluyeSeguro))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(spnDiasAlquiler, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1220,6 +1236,11 @@ public class FrmAlquileres extends javax.swing.JFrame {
         finalizarAlquiler();
     }//GEN-LAST:event_btnFinalizarAlquilerActionPerformed
 
+    private void chkIncluyeSeguroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkIncluyeSeguroActionPerformed
+        // TODO add your handling code here:
+        calcularTotal();
+    }//GEN-LAST:event_chkIncluyeSeguroActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1254,9 +1275,9 @@ public class FrmAlquileres extends javax.swing.JFrame {
     private javax.swing.JButton btnRegistrarAlquiler;
     private javax.swing.JButton btnSalirAlquileres;
     private javax.swing.JButton btnVehiculosAlquileres;
+    private javax.swing.JCheckBox chkIncluyeSeguro;
     private javax.swing.JComboBox<String> cmbClienteAlquiler;
     private javax.swing.JComboBox<String> cmbVehiculoAlquiler;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel lblClienteAlquiler;
     private javax.swing.JLabel lblDiasAlquiler;
     private javax.swing.JLabel lblFechaAlquiler;
