@@ -4,18 +4,21 @@
  */
 package modelo;
 import interfaces.IExportable;
+import java.io.Serializable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
-public class Cliente implements IExportable {
+public class Cliente implements IExportable, Serializable {
     
     //ATRIBUTOS
     private String nombre;
     private int edad;
     private String identidad;
     private String licencia;
+    private static final long serialVersionUID = 1L;
+    
     
     //CONSTRUTOR
     public Cliente(String nombre, int edad, String identidad, String licencia) {

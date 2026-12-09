@@ -12,6 +12,7 @@ public class VehiculoSUV extends Vehiculo {
 
     // ATRIBUTOS
     private int cantidadPasajeros;
+    private static final long serialVersionUID = 1L;
 
     // CONSTRUCTOR
     public VehiculoSUV(String modelo, double tarifaDiaria,

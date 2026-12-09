@@ -4,15 +4,15 @@
  */
 package modelo;
 import interfaces.IExportable;
-
 import java.time.LocalDate;
+import java.io.Serializable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
 
-public class Alquiler implements IExportable{
+public class Alquiler implements IExportable, Serializable{
 
     // ATRIBUTOS
     private Cliente cliente;
@@ -23,6 +23,7 @@ public class Alquiler implements IExportable{
     private double total;
     private boolean activo;
     private boolean incluyeSeguro;
+    private static final long serialVersionUID = 1L;
     
     // CONSTANTE
     private static final double TARIFA_SEGURO_DIARIA = 5.00;

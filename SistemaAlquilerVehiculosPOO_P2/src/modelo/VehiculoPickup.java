@@ -12,6 +12,7 @@ public class VehiculoPickup extends Vehiculo {
 
     // ATRIBUTOS
     private double capacidadCarga;
+    private static final long serialVersionUID = 1L;
 
     // CONSTRUCTOR
     public VehiculoPickup(String modelo, double tarifaDiaria,

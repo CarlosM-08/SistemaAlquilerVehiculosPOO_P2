@@ -11,12 +11,15 @@ import modelo.Alquiler;
 import modelo.VehiculoEconomico;
 import modelo.VehiculoSUV;
 import modelo.VehiculoPickup;
+import java.io.Serializable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
-public class GestorAlquileres {
+public class GestorAlquileres implements Serializable{
+    
+    private static final long serialVersionUID = 1L;
 
     // LISTAS PARA ALMACENAR LOS REGISTROS DEL SISTEMA
     private ArrayList<Cliente> clientes;

@@ -4,17 +4,19 @@
  */
 package modelo;
 import interfaces.IExportable;
+import java.io.Serializable;
 
 /**
  *
  * @author cmu08_12mttuz
  */
-public abstract class Vehiculo implements IExportable {
+public abstract class Vehiculo implements IExportable, Serializable {
     
     //ATRIBUTOS
     private String modelo;    
     private double tarifaDiaria;
     private boolean disponible;
+    private static final long serialVersionUID = 1L;
     
     //CONSTRUTOR
     public Vehiculo(String modelo, double tarifaDiaria, boolean disponible) {

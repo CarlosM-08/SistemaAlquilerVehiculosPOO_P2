@@ -12,6 +12,7 @@ public class VehiculoEconomico extends Vehiculo {
 
     // ATRIBUTOS
     private double consumoCombustible;
+    private static final long serialVersionUID = 1L;
 
     //CONSTRUCTOR
     public VehiculoEconomico(String modelo, double tarifaDiaria,
