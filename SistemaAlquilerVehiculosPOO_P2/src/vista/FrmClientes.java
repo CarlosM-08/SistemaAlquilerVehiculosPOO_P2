@@ -38,6 +38,11 @@ public class FrmClientes extends javax.swing.JFrame {
     public FrmClientes(GestorAlquileres gestor) {
     initComponents();
     this.gestor = gestor;
+        AccionesMenu.vincular(this, gestor, FrmClientes::new,
+                mniGuardar, mniCargar, mniSalir, mniLimpiar, mniEliminar,
+                this::confirmarSalida, this::limpiarCampos, this::eliminarCliente);
+        AccionesMenu.vincularExportacion(this, gestor, mniExportar);
+        AccionesMenu.vincularAcercaDe(this, mniAcercaDe);
 
         javax.swing.table.DefaultTableCellRenderer encabezado
                 = new javax.swing.table.DefaultTableCellRenderer() {
@@ -357,6 +362,19 @@ public class FrmClientes extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
+        mbrClientes = new javax.swing.JMenuBar();
+        mnuArchivo = new javax.swing.JMenu();
+        mniGuardar = new javax.swing.JMenuItem();
+        mniCargar = new javax.swing.JMenuItem();
+        mniExportar = new javax.swing.JMenuItem();
+        jSeparatorArchivo = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnuGestion = new javax.swing.JMenu();
+        mniLimpiar = new javax.swing.JMenuItem();
+        mniEliminar = new javax.swing.JMenuItem();
+        mnuAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         sepOpcionesClientes = new javax.swing.JPanel();
         lblLogoClientes = new javax.swing.JLabel();
@@ -1033,6 +1051,54 @@ public class FrmClientes extends javax.swing.JFrame {
             .addComponent(sepOpcionesClientes, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
         );
 
+        mbrClientes.setBackground(new java.awt.Color(243, 246, 252));
+
+        mnuArchivo.setForeground(new java.awt.Color(32, 59, 102));
+        mnuArchivo.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        mnuArchivo.setText("Archivo");
+        mniGuardar.setForeground(new java.awt.Color(32, 59, 102));
+        mniGuardar.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniGuardar.setText("Guardar");
+        mnuArchivo.add(mniGuardar);
+        mniCargar.setForeground(new java.awt.Color(32, 59, 102));
+        mniCargar.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniCargar.setText("Cargar");
+        mnuArchivo.add(mniCargar);
+        mniExportar.setForeground(new java.awt.Color(32, 59, 102));
+        mniExportar.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniExportar.setText("Exportar");
+        mnuArchivo.add(mniExportar);
+        mnuArchivo.add(jSeparatorArchivo);
+        mniSalir.setForeground(new java.awt.Color(32, 59, 102));
+        mniSalir.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniSalir.setText("Salir");
+        mnuArchivo.add(mniSalir);
+        mbrClientes.add(mnuArchivo);
+
+        mnuGestion.setForeground(new java.awt.Color(32, 59, 102));
+        mnuGestion.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        mnuGestion.setText("Gesti\u00f3n");
+        mniLimpiar.setForeground(new java.awt.Color(32, 59, 102));
+        mniLimpiar.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniLimpiar.setText("Limpiar formulario");
+        mnuGestion.add(mniLimpiar);
+        mniEliminar.setForeground(new java.awt.Color(32, 59, 102));
+        mniEliminar.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniEliminar.setText("Eliminar seleccionado");
+        mnuGestion.add(mniEliminar);
+        mbrClientes.add(mnuGestion);
+
+        mnuAyuda.setForeground(new java.awt.Color(32, 59, 102));
+        mnuAyuda.setFont(new java.awt.Font("Segoe UI", 1, 13));
+        mnuAyuda.setText("Ayuda");
+        mniAcercaDe.setForeground(new java.awt.Color(32, 59, 102));
+        mniAcercaDe.setFont(new java.awt.Font("Segoe UI", 0, 13));
+        mniAcercaDe.setText("Acerca de");
+        mnuAyuda.add(mniAcercaDe);
+        mbrClientes.add(mnuAyuda);
+
+        setJMenuBar(mbrClientes);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -1160,5 +1226,17 @@ public class FrmClientes extends javax.swing.JFrame {
     private javax.swing.JTextField txtIdentidadCliente;
     private javax.swing.JTextField txtLicenciaCliente;
     private javax.swing.JTextField txtNombreCliente;
+    private javax.swing.JMenuBar mbrClientes;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenuItem mniGuardar;
+    private javax.swing.JMenuItem mniCargar;
+    private javax.swing.JMenuItem mniExportar;
+    private javax.swing.JPopupMenu.Separator jSeparatorArchivo;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenu mnuGestion;
+    private javax.swing.JMenuItem mniLimpiar;
+    private javax.swing.JMenuItem mniEliminar;
+    private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JMenuItem mniAcercaDe;
     // End of variables declaration//GEN-END:variables
 }

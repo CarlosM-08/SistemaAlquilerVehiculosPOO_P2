@@ -25,6 +25,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
     public FrmPrincipal(GestorAlquileres gestor) {
         initComponents();
         this.gestor = gestor;        
+        AccionesMenu.vincular(this, gestor, FrmPrincipal::new,
+                mniGuardar, mniCargar, mniSalir, mniLimpiar, mniEliminar,
+                this::confirmarSalida, null, null);
+        AccionesMenu.vincularExportacion(this, gestor, mniExportar);
+        AccionesMenu.vincularAcercaDe(this, mniAcercaDe);
         actualizarIndicadores();
     }//Fin del construtor
 
@@ -89,6 +94,18 @@ public class FrmPrincipal extends javax.swing.JFrame {
         lblIconoAccesoSalir = new javax.swing.JLabel();
         lblFlechaSalir = new javax.swing.JLabel();
         sepAccesoSalir = new javax.swing.JSeparator();
+        mbrPrincipal = new javax.swing.JMenuBar();
+        mnuArchivo = new javax.swing.JMenu();
+        mniGuardar = new javax.swing.JMenuItem();
+        mniCargar = new javax.swing.JMenuItem();
+        mniExportar = new javax.swing.JMenuItem();
+        jSeparatorArchivo = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnuGestion = new javax.swing.JMenu();
+        mniLimpiar = new javax.swing.JMenuItem();
+        mniEliminar = new javax.swing.JMenuItem();
+        mnuAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Sistema de Alquiler de Vehículos");
@@ -683,6 +700,64 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 .addContainerGap(75, Short.MAX_VALUE))
         );
 
+        mbrPrincipal.setBackground(new java.awt.Color(243, 246, 252));
+
+        mnuArchivo.setForeground(new java.awt.Color(32, 59, 102));
+        mnuArchivo.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        mnuArchivo.setText("Archivo");
+
+        mniGuardar.setForeground(new java.awt.Color(32, 59, 102));
+        mniGuardar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniGuardar.setText("Guardar");
+        mnuArchivo.add(mniGuardar);
+
+        mniCargar.setForeground(new java.awt.Color(32, 59, 102));
+        mniCargar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniCargar.setText("Cargar");
+        mnuArchivo.add(mniCargar);
+
+        mniExportar.setForeground(new java.awt.Color(32, 59, 102));
+        mniExportar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniExportar.setText("Exportar");
+        mnuArchivo.add(mniExportar);
+        mnuArchivo.add(jSeparatorArchivo);
+
+        mniSalir.setForeground(new java.awt.Color(32, 59, 102));
+        mniSalir.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniSalir.setText("Salir");
+        mnuArchivo.add(mniSalir);
+
+        mbrPrincipal.add(mnuArchivo);
+
+        mnuGestion.setForeground(new java.awt.Color(32, 59, 102));
+        mnuGestion.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        mnuGestion.setText("Gestión");
+
+        mniLimpiar.setForeground(new java.awt.Color(32, 59, 102));
+        mniLimpiar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniLimpiar.setText("Limpiar formulario");
+        mnuGestion.add(mniLimpiar);
+
+        mniEliminar.setForeground(new java.awt.Color(32, 59, 102));
+        mniEliminar.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniEliminar.setText("Eliminar seleccionado");
+        mnuGestion.add(mniEliminar);
+
+        mbrPrincipal.add(mnuGestion);
+
+        mnuAyuda.setForeground(new java.awt.Color(32, 59, 102));
+        mnuAyuda.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        mnuAyuda.setText("Ayuda");
+
+        mniAcercaDe.setForeground(new java.awt.Color(32, 59, 102));
+        mniAcercaDe.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        mniAcercaDe.setText("Acerca de");
+        mnuAyuda.add(mniAcercaDe);
+
+        mbrPrincipal.add(mnuAyuda);
+
+        setJMenuBar(mbrPrincipal);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -837,6 +912,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparatorArchivo;
     private javax.swing.JLabel lblAccesoAlquileres;
     private javax.swing.JLabel lblAccesoClientes;
     private javax.swing.JLabel lblAccesoSalir;
@@ -863,6 +939,17 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel lblTotalAlquileres;
     private javax.swing.JLabel lblTotalClientes;
     private javax.swing.JLabel lblTotalVehiculos;
+    private javax.swing.JMenuBar mbrPrincipal;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCargar;
+    private javax.swing.JMenuItem mniEliminar;
+    private javax.swing.JMenuItem mniExportar;
+    private javax.swing.JMenuItem mniGuardar;
+    private javax.swing.JMenuItem mniLimpiar;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JMenu mnuGestion;
     private javax.swing.JPanel pnlAccesoAlquileres;
     private javax.swing.JPanel pnlAccesoClientes;
     private javax.swing.JPanel pnlAccesoSalir;
